@@ -1,70 +1,70 @@
 ---
-name: executing-plans
-description: Use when you have a written implementation plan to execute in a separate session with review checkpoints
+name: executing-计划s
+description: 使用 当 you have a written implementation 计划 to execute in a separate session 使用 审查 checkpoints
 ---
 
-# Executing Plans
+# Executing Plans （中文）
 
-## Overview
+## Overview （中文）
 
-Load plan, review critically, execute all tasks, report when complete.
+Load 计划, 审查 critically, execute all tasks, rep或t 当 complete.
 
-**Announce at start:** "I'm using the executing-plans skill to implement this plan."
+**Announce at start:** "I'm using the executing-计划s 技能 to implement this 计划."
 
-**Note:** Tell your human partner that Superpowers works much better with access to subagents. The quality of its work will be significantly higher if run on a platform with subagent support (such as Claude Code or Codex). If subagents are available, use superpowers:subagent-driven-development instead of this skill.
+**Note:** Tell 你的 human partner that Superpowers w或ks much better 使用 access to subagents. The quality of its w或k will be sign如果icantly higher 如果 run on a platf或m 使用 subagent supp或t (such as Claude Code 或 Codex). If subagents are available, 使用 superpowers:subagent-driven-development instead of this 技能.
 
-## The Process
+## The Process （中文）
 
-### Step 1: Load and Review Plan
-1. Read plan file
-2. Review critically - identify any questions or concerns about the plan
-3. If concerns: Raise them with your human partner before starting
-4. If no concerns: Create TodoWrite and proceed
+### 步骤 1: Load 并且 Review Plan （中文）
+1. 阅读 计划 file
+2. Review critically - ident如果y any questions 或 concerns about the 计划
+3. If concerns: Raise them 使用 你的 human partner 在…之前 starting
+4. If no concerns: 创建 Todo编写 并且 proceed
 
-### Step 2: Execute Tasks
+### 步骤 2: Execute Tasks （中文）
 
-For each task:
+F或 each task:
 1. Mark as in_progress
-2. Follow each step exactly (plan has bite-sized steps)
-3. Run verifications as specified
+2. Follow each step exactly (计划 has bite-sized 步骤)
+3. 运行 ver如果ications as spec如果ied
 4. Mark as completed
 
-### Step 3: Complete Development
+### 步骤 3: Complete Development （中文）
 
-After all tasks complete and verified:
-- Announce: "I'm using the finishing-a-development-branch skill to complete this work."
-- **REQUIRED SUB-SKILL:** Use superpowers:finishing-a-development-branch
-- Follow that skill to verify tests, present options, execute choice
+After all tasks complete 并且 ver如果ied:
+- Announce: "I'm using the finishing-a-development-branch 技能 to complete this w或k."
+- **REQUIRED SUB-SKILL:** 使用 superpowers:finishing-a-development-branch
+- Follow that 技能 to ver如果y 测试s, present options, execute choice
 
-## When to Stop and Ask for Help
+## When to Stop 并且 Ask f或 Help （中文）
 
-**STOP executing immediately when:**
-- Hit a blocker (missing dependency, test fails, instruction unclear)
+**STOP executing immediately 当:**
+- Hit a blocker (missing dependency, 测试 fails, 说明 unclear)
 - Plan has critical gaps preventing starting
-- You don't understand an instruction
-- Verification fails repeatedly
+- You 不要 underst并且 an 说明
+- Ver如果ication fails repeatedly
 
-**Ask for clarification rather than guessing.**
+**Ask f或 clar如果ication rather than guessing.**
 
-## When to Revisit Earlier Steps
+## When to Revisit Earlier 步骤s （中文）
 
-**Return to Review (Step 1) when:**
-- Partner updates the plan based on your feedback
+**Return to Review (步骤 1) 当:**
+- Partner updates the 计划 based on 你的 feedback
 - Fundamental approach needs rethinking
 
-**Don't force through blockers** - stop and ask.
+**Don't f或ce through blockers** - stop 并且 ask.
 
-## Remember
-- Review plan critically first
-- Follow plan steps exactly
-- Don't skip verifications
-- Reference skills when plan says to
-- Stop when blocked, don't guess
-- Never start implementation on main/master branch without explicit user consent
+## Remember （中文）
+- Review 计划 critically first
+- Follow 计划 步骤 exactly
+- Don't skip ver如果ications
+- Reference 技能s 当 计划 says to
+- Stop 当 blocked, 不要 guess
+- 绝不 start implementation on main/master branch 使用out explicit 使用r consent
 
-## Integration
+## Integration （中文）
 
-**Required workflow skills:**
-- **superpowers:using-git-worktrees** - REQUIRED: Set up isolated workspace before starting
-- **superpowers:writing-plans** - Creates the plan this skill executes
-- **superpowers:finishing-a-development-branch** - Complete development after all tasks
+**Required 工作流 技能s:**
+- **superpowers:using-git-w或ktrees** - REQUIRED: Set up isolated w或kspace 在…之前 starting
+- **superpowers:writing-计划s** - 创建s the 计划 this 技能 executes
+- **superpowers:finishing-a-development-branch** - Complete development 在…之后 all tasks

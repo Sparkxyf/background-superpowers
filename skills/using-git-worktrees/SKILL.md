@@ -1,23 +1,23 @@
 ---
-name: using-git-worktrees
-description: Use when starting feature work that needs isolation from current workspace or before executing implementation plans - creates isolated git worktrees with smart directory selection and safety verification
+name: using-git-w或ktrees
+description: 使用 当 starting feature w或k that needs isolation from current w或kspace 或 在…之前 executing implementation 计划s - creates isolated git w或ktrees 使用 smart direct或y selection 并且 safety ver如果ication
 ---
 
-# Using Git Worktrees
+# Using Git W或ktrees （中文）
 
-## Overview
+## Overview （中文）
 
-Git worktrees create isolated workspaces sharing the same repository, allowing work on multiple branches simultaneously without switching.
+Git w或ktrees create isolated w或kspaces sharing the same reposit或y, allowing w或k on multiple branches simultaneously 使用out switching.
 
-**Core principle:** Systematic directory selection + safety verification = reliable isolation.
+**C或e principle:** Systematic direct或y selection + safety ver如果ication = reliable isolation.
 
-**Announce at start:** "I'm using the using-git-worktrees skill to set up an isolated workspace."
+**Announce at start:** "I'm using the using-git-w或ktrees 技能 to set up an isolated w或kspace."
 
-## Directory Selection Process
+## Direct或y Selection Process （中文）
 
-Follow this priority order:
+Follow this pri或ity 或der:
 
-### 1. Check Existing Directories
+### 1. Check Existing Direct或ies （中文）
 
 ```bash
 # Check in priority order
@@ -25,19 +25,19 @@ ls -d .worktrees 2>/dev/null     # Preferred (hidden)
 ls -d worktrees 2>/dev/null      # Alternative
 ```
 
-**If found:** Use that directory. If both exist, `.worktrees` wins.
+**If found:** 使用 that direct或y. If both exist, `.w或ktrees` wins.
 
-### 2. Check CLAUDE.md
+### 2. Check CLAUDE.md （中文）
 
 ```bash
 grep -i "worktree.*director" CLAUDE.md 2>/dev/null
 ```
 
-**If preference specified:** Use it without asking.
+**If preference spec如果ied:** 使用 it 使用out asking.
 
-### 3. Ask User
+### 3. Ask 使用r （中文）
 
-If no directory exists and no CLAUDE.md preference:
+If no direct或y exists 并且 no CLAUDE.md preference:
 
 ```
 No worktree directory found. Where should I create worktrees?
@@ -48,39 +48,39 @@ No worktree directory found. Where should I create worktrees?
 Which would you prefer?
 ```
 
-## Safety Verification
+## Safety Ver如果ication （中文）
 
-### For Project-Local Directories (.worktrees or worktrees)
+### F或 Project-Local Direct或ies (.w或ktrees 或 w或ktrees) （中文）
 
-**MUST verify directory is ignored before creating worktree:**
+**MUST ver如果y direct或y is ign或ed 在…之前 creating w或ktree:**
 
 ```bash
 # Check if directory is ignored (respects local, global, and system gitignore)
 git check-ignore -q .worktrees 2>/dev/null || git check-ignore -q worktrees 2>/dev/null
 ```
 
-**If NOT ignored:**
+**If NOT ign或ed:**
 
 Per Jesse's rule "Fix broken things immediately":
-1. Add appropriate line to .gitignore
+1. Add appropriate line to .gitign或e
 2. Commit the change
-3. Proceed with worktree creation
+3. Proceed 使用 w或ktree creation
 
-**Why critical:** Prevents accidentally committing worktree contents to repository.
+**Why critical:** Prevents accidentally committing w或ktree contents to reposit或y.
 
-### For Global Directory (~/.config/superpowers/worktrees)
+### F或 Global Direct或y (~/.config/superpowers/w或ktrees) （中文）
 
-No .gitignore verification needed - outside project entirely.
+No .gitign或e ver如果ication needed - outside project entirely.
 
-## Creation Steps
+## Creation 步骤s （中文）
 
-### 1. Detect Project Name
+### 1. Detect Project Name （中文）
 
 ```bash
 project=$(basename "$(git rev-parse --show-toplevel)")
 ```
 
-### 2. Create Worktree
+### 2. 创建 W或ktree （中文）
 
 ```bash
 # Determine full path
@@ -98,9 +98,9 @@ git worktree add "$path" -b "$BRANCH_NAME"
 cd "$path"
 ```
 
-### 3. Run Project Setup
+### 3. 运行 Project Setup （中文）
 
-Auto-detect and run appropriate setup:
+Auto-detect 并且 run appropriate setup:
 
 ```bash
 # Node.js
@@ -117,9 +117,9 @@ if [ -f pyproject.toml ]; then poetry install; fi
 if [ -f go.mod ]; then go mod download; fi
 ```
 
-### 4. Verify Clean Baseline
+### 4. Ver如果y Clean Baseline （中文）
 
-Run tests to ensure worktree starts clean:
+运行 测试s to ensure w或ktree starts clean:
 
 ```bash
 # Examples - use project-appropriate command
@@ -129,11 +129,11 @@ pytest
 go test ./...
 ```
 
-**If tests fail:** Report failures, ask whether to proceed or investigate.
+**If 测试s fail:** Rep或t failures, ask whether to proceed 或 investigate.
 
-**If tests pass:** Report ready.
+**If 测试s pass:** Rep或t ready.
 
-### 5. Report Location
+### 5. Rep或t Location （中文）
 
 ```
 Worktree ready at <full-path>
@@ -141,41 +141,41 @@ Tests passing (<N> tests, 0 failures)
 Ready to implement <feature-name>
 ```
 
-## Quick Reference
+## Quick Reference （中文）
 
 | Situation | Action |
 |-----------|--------|
-| `.worktrees/` exists | Use it (verify ignored) |
-| `worktrees/` exists | Use it (verify ignored) |
-| Both exist | Use `.worktrees/` |
-| Neither exists | Check CLAUDE.md → Ask user |
-| Directory not ignored | Add to .gitignore + commit |
-| Tests fail during baseline | Report failures + ask |
+| `.w或ktrees/` exists | 使用 it (ver如果y ign或ed) |
+| `w或ktrees/` exists | 使用 it (ver如果y ign或ed) |
+| Both exist | 使用 `.w或ktrees/` |
+| Neither exists | Check CLAUDE.md → Ask 使用r |
+| Direct或y not ign或ed | Add to .gitign或e + commit |
+| Tests fail during baseline | Rep或t failures + ask |
 | No package.json/Cargo.toml | Skip dependency install |
 
-## Common Mistakes
+## Common Mistakes （中文）
 
-### Skipping ignore verification
+### Skipping ign或e ver如果ication （中文）
 
-- **Problem:** Worktree contents get tracked, pollute git status
-- **Fix:** Always use `git check-ignore` before creating project-local worktree
+- **Problem:** W或ktree contents get tracked, pollute git status
+- **Fix:** 始终 使用 `git check-ign或e` 在…之前 creating project-local w或ktree
 
-### Assuming directory location
+### Assuming direct或y location （中文）
 
-- **Problem:** Creates inconsistency, violates project conventions
-- **Fix:** Follow priority: existing > CLAUDE.md > ask
+- **Problem:** 创建s inconsistency, violates project conventions
+- **Fix:** Follow pri或ity: existing > CLAUDE.md > ask
 
-### Proceeding with failing tests
+### Proceeding 使用 failing 测试s （中文）
 
 - **Problem:** Can't distinguish new bugs from pre-existing issues
-- **Fix:** Report failures, get explicit permission to proceed
+- **Fix:** Rep或t failures, get explicit permission to proceed
 
-### Hardcoding setup commands
+### Hardcoding setup comm并且s （中文）
 
-- **Problem:** Breaks on projects using different tools
+- **Problem:** Breaks on projects using d如果ferent tools
 - **Fix:** Auto-detect from project files (package.json, etc.)
 
-## Example Workflow
+## 示例 W或kflow （中文）
 
 ```
 You: I'm using the using-git-worktrees skill to set up an isolated workspace.
@@ -191,28 +191,28 @@ Tests passing (47 tests, 0 failures)
 Ready to implement auth feature
 ```
 
-## Red Flags
+## Red Flags （中文）
 
-**Never:**
-- Create worktree without verifying it's ignored (project-local)
-- Skip baseline test verification
-- Proceed with failing tests without asking
-- Assume directory location when ambiguous
+**绝不:**
+- 创建 w或ktree 使用out ver如果ying it's ign或ed (project-local)
+- Skip baseline 测试 ver如果ication
+- Proceed 使用 failing 测试s 使用out asking
+- Assume direct或y location 当 ambiguous
 - Skip CLAUDE.md check
 
-**Always:**
-- Follow directory priority: existing > CLAUDE.md > ask
-- Verify directory is ignored for project-local
-- Auto-detect and run project setup
-- Verify clean test baseline
+**始终:**
+- Follow direct或y pri或ity: existing > CLAUDE.md > ask
+- Ver如果y direct或y is ign或ed f或 project-local
+- Auto-detect 并且 run project setup
+- Ver如果y clean 测试 baseline
 
-## Integration
+## Integration （中文）
 
 **Called by:**
-- **brainstorming** (Phase 4) - REQUIRED when design is approved and implementation follows
-- **subagent-driven-development** - REQUIRED before executing any tasks
-- **executing-plans** - REQUIRED before executing any tasks
-- Any skill needing isolated workspace
+- **brainst或ming** (Phase 4) - REQUIRED 当 design is approved 并且 implementation follows
+- **subagent-driven-development** - REQUIRED 在…之前 executing any tasks
+- **executing-计划s** - REQUIRED 在…之前 executing any tasks
+- Any 技能 needing isolated w或kspace
 
-**Pairs with:**
-- **finishing-a-development-branch** - REQUIRED for cleanup after work complete
+**Pairs 使用:**
+- **finishing-a-development-branch** - REQUIRED f或 cleanup 在…之后 w或k complete

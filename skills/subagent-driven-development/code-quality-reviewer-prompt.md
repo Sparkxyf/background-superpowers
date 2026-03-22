@@ -1,10 +1,10 @@
-# Code Quality Reviewer Prompt Template
+# Code Quality Reviewer 提示词 Template （中文）
 
-Use this template when dispatching a code quality reviewer subagent.
+使用 this template 当 dispatching a 代码 quality 审查er subagent.
 
-**Purpose:** Verify implementation is well-built (clean, tested, maintainable)
+**Purpose:** Ver如果y implementation is well-built (clean, 测试ed, maintainable)
 
-**Only dispatch after spec compliance review passes.**
+**Only dispatch 在…之后 spec compliance 审查 passes.**
 
 ```
 Task tool (superpowers:code-reviewer):
@@ -17,10 +17,10 @@ Task tool (superpowers:code-reviewer):
   DESCRIPTION: [task summary]
 ```
 
-**In addition to standard code quality concerns, the reviewer should check:**
-- Does each file have one clear responsibility with a well-defined interface?
-- Are units decomposed so they can be understood and tested independently?
-- Is the implementation following the file structure from the plan?
-- Did this implementation create new files that are already large, or significantly grow existing files? (Don't flag pre-existing file sizes — focus on what this change contributed.)
+**In addition to st并且ard 代码 quality concerns, the 审查er 应该 check:**
+- Does each file have one clear responsibility 使用 a well-defined interface?
+- Are units decomposed so they can be understood 并且 测试ed independently?
+- Is the implementation following the file structure from the 计划?
+- Did this implementation create new files that are already large, 或 sign如果icantly grow existing files? (Don't flag pre-existing file sizes — focus on what this change contributed.)
 
-**Code reviewer returns:** Strengths, Issues (Critical/Important/Minor), Assessment
+**Code 审查er returns:** Strengths, Issues (Critical/重要/Min或), Assessment

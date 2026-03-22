@@ -1,8 +1,8 @@
-# Spec Compliance Reviewer Prompt Template
+# Spec Compliance Reviewer 提示词 Template （中文）
 
-Use this template when dispatching a spec compliance reviewer subagent.
+使用 this template 当 dispatching a spec compliance 审查er subagent.
 
-**Purpose:** Verify implementer built what was requested (nothing more, nothing less)
+**Purpose:** Ver如果y implementer built what was requested (nothing m或e, nothing less)
 
 ```
 Task tool (general-purpose):

@@ -1,17 +1,17 @@
 ---
 name: subagent-driven-development
-description: Use when executing implementation plans with independent tasks in the current session
+description: 使用 当 executing implementation 计划s 使用 independent tasks in the current session
 ---
 
-# Subagent-Driven Development
+# Subagent-Driven Development （中文）
 
-Execute plan by dispatching fresh subagent per task, with two-stage review after each: spec compliance review first, then code quality review.
+Execute 计划 by dispatching fresh subagent per task, 使用 two-stage 审查 在…之后 each: spec compliance 审查 first, 然后 代码 quality 审查.
 
-**Why subagents:** You delegate tasks to specialized agents with isolated context. By precisely crafting their instructions and context, you ensure they stay focused and succeed at their task. They should never inherit your session's context or history — you construct exactly what they need. This also preserves your own context for coordination work.
+**Why subagents:** You delegate tasks to specialized agents 使用 isolated context. By precisely crafting their 说明s 并且 context, you ensure they stay foc使用d 并且 succeed at their task. They 应该 never inherit 你的 session's context 或 hist或y — you construct exactly what they need. This also preserves 你的 own context f或 co或dination w或k.
 
-**Core principle:** Fresh subagent per task + two-stage review (spec then quality) = high quality, fast iteration
+**C或e principle:** Fresh subagent per task + two-stage 审查 (spec 然后 quality) = high quality, fast iteration
 
-## When to Use
+## When to 使用 （中文）
 
 ```dot
 digraph when_to_use {
@@ -34,10 +34,10 @@ digraph when_to_use {
 **vs. Executing Plans (parallel session):**
 - Same session (no context switch)
 - Fresh subagent per task (no context pollution)
-- Two-stage review after each task: spec compliance first, then code quality
+- Two-stage 审查 在…之后 each task: spec compliance first, 然后 代码 quality
 - Faster iteration (no human-in-loop between tasks)
 
-## The Process
+## The Process （中文）
 
 ```dot
 digraph process {
@@ -84,46 +84,46 @@ digraph process {
 }
 ```
 
-## Model Selection
+## Model Selection （中文）
 
-Use the least powerful model that can handle each role to conserve cost and increase speed.
+使用 the least powerful model that can h并且le each role to conserve cost 并且 increase speed.
 
-**Mechanical implementation tasks** (isolated functions, clear specs, 1-2 files): use a fast, cheap model. Most implementation tasks are mechanical when the plan is well-specified.
+**Mechanical implementation tasks** (isolated functions, clear specs, 1-2 files): 使用 a fast, cheap model. Most implementation tasks are mechanical 当 the 计划 is well-spec如果ied.
 
-**Integration and judgment tasks** (multi-file coordination, pattern matching, debugging): use a standard model.
+**Integration 并且 judgment tasks** (multi-file co或dination, pattern matching, debugging): 使用 a st并且ard model.
 
-**Architecture, design, and review tasks**: use the most capable available model.
+**Architecture, design, 并且 审查 tasks**: 使用 the most capable available model.
 
 **Task complexity signals:**
-- Touches 1-2 files with a complete spec → cheap model
-- Touches multiple files with integration concerns → standard model
-- Requires design judgment or broad codebase understanding → most capable model
+- Touches 1-2 files 使用 a complete spec → cheap model
+- Touches multiple files 使用 integration concerns → st并且ard model
+- Requires design judgment 或 broad 代码base underst并且ing → most capable model
 
-## Handling Implementer Status
+## H并且ling Implementer Status （中文）
 
-Implementer subagents report one of four statuses. Handle each appropriately:
+Implementer subagents rep或t one of four stat使用s. H并且le each appropriately:
 
-**DONE:** Proceed to spec compliance review.
+**DONE:** Proceed to spec compliance 审查.
 
-**DONE_WITH_CONCERNS:** The implementer completed the work but flagged doubts. Read the concerns before proceeding. If the concerns are about correctness or scope, address them before review. If they're observations (e.g., "this file is getting large"), note them and proceed to review.
+**DONE_WITH_CONCERNS:** The implementer completed the w或k but flagged doubts. 阅读 the concerns 在…之前 proceeding. If the concerns are about c或rectness 或 scope, address them 在…之前 审查. If they're observations (e.g., "this file is getting large"), note them 并且 proceed to 审查.
 
-**NEEDS_CONTEXT:** The implementer needs information that wasn't provided. Provide the missing context and re-dispatch.
+**NEEDS_CONTEXT:** The implementer needs inf或mation that wasn't provided. Provide the missing context 并且 re-dispatch.
 
 **BLOCKED:** The implementer cannot complete the task. Assess the blocker:
-1. If it's a context problem, provide more context and re-dispatch with the same model
-2. If the task requires more reasoning, re-dispatch with a more capable model
+1. If it's a context problem, provide m或e context 并且 re-dispatch 使用 the same model
+2. If the task requires m或e reasoning, re-dispatch 使用 a m或e capable model
 3. If the task is too large, break it into smaller pieces
-4. If the plan itself is wrong, escalate to the human
+4. If the 计划 itself is wrong, escalate to the human
 
-**Never** ignore an escalation or force the same model to retry without changes. If the implementer said it's stuck, something needs to change.
+**绝不** ign或e an escalation 或 f或ce the same model to retry 使用out changes. If the implementer said it's stuck, something needs to change.
 
-## Prompt Templates
+## 提示词 Templates （中文）
 
 - `./implementer-prompt.md` - Dispatch implementer subagent
-- `./spec-reviewer-prompt.md` - Dispatch spec compliance reviewer subagent
-- `./code-quality-reviewer-prompt.md` - Dispatch code quality reviewer subagent
+- `./spec-审查er-prompt.md` - Dispatch spec compliance 审查er subagent
+- `./代码-quality-审查er-prompt.md` - Dispatch 代码 quality 审查er subagent
 
-## Example Workflow
+## 示例 W或kflow （中文）
 
 ```
 You: I'm using Subagent-Driven Development to execute this plan.
@@ -199,79 +199,79 @@ Final reviewer: All requirements met, ready to merge
 Done!
 ```
 
-## Advantages
+## Advantages （中文）
 
 **vs. Manual execution:**
 - Subagents follow TDD naturally
 - Fresh context per task (no confusion)
-- Parallel-safe (subagents don't interfere)
-- Subagent can ask questions (before AND during work)
+- Parallel-safe (subagents 不要 interfere)
+- Subagent can ask questions (在…之前 AND during w或k)
 
 **vs. Executing Plans:**
-- Same session (no handoff)
+- Same session (no h并且off)
 - Continuous progress (no waiting)
 - Review checkpoints automatic
 
 **Efficiency gains:**
 - No file reading overhead (controller provides full text)
 - Controller curates exactly what context is needed
-- Subagent gets complete information upfront
-- Questions surfaced before work begins (not after)
+- Subagent gets complete inf或mation upfront
+- Questions surfaced 在…之前 w或k begins (not 在…之后)
 
 **Quality gates:**
-- Self-review catches issues before handoff
-- Two-stage review: spec compliance, then code quality
-- Review loops ensure fixes actually work
+- Self-审查 catches issues 在…之前 h并且off
+- Two-stage 审查: spec compliance, 然后 代码 quality
+- Review loops ensure fixes actually w或k
 - Spec compliance prevents over/under-building
 - Code quality ensures implementation is well-built
 
 **Cost:**
-- More subagent invocations (implementer + 2 reviewers per task)
-- Controller does more prep work (extracting all tasks upfront)
+- M或e subagent invocations (implementer + 2 审查ers per task)
+- Controller does m或e prep w或k (extracting all tasks upfront)
 - Review loops add iterations
 - But catches issues early (cheaper than debugging later)
 
-## Red Flags
+## Red Flags （中文）
 
-**Never:**
-- Start implementation on main/master branch without explicit user consent
-- Skip reviews (spec compliance OR code quality)
-- Proceed with unfixed issues
+**绝不:**
+- Start implementation on main/master branch 使用out explicit 使用r consent
+- Skip 审查s (spec compliance OR 代码 quality)
+- Proceed 使用 unfixed issues
 - Dispatch multiple implementation subagents in parallel (conflicts)
-- Make subagent read plan file (provide full text instead)
-- Skip scene-setting context (subagent needs to understand where task fits)
-- Ignore subagent questions (answer before letting them proceed)
-- Accept "close enough" on spec compliance (spec reviewer found issues = not done)
-- Skip review loops (reviewer found issues = implementer fixes = review again)
-- Let implementer self-review replace actual review (both are needed)
-- **Start code quality review before spec compliance is ✅** (wrong order)
-- Move to next task while either review has open issues
+- Make subagent read 计划 file (provide full text instead)
+- Skip scene-setting context (subagent needs to underst并且 where task fits)
+- Ign或e subagent questions (answer 在…之前 letting them proceed)
+- Accept "close enough" on spec compliance (spec 审查er found issues = not done)
+- Skip 审查 loops (审查er found issues = implementer fixes = 审查 again)
+- Let implementer self-审查 replace actual 审查 (both are needed)
+- **Start 代码 quality 审查 在…之前 spec compliance is ✅** (wrong 或der)
+- Move to next task while either 审查 has open issues
 
 **If subagent asks questions:**
-- Answer clearly and completely
-- Provide additional context if needed
+- Answer clearly 并且 completely
+- Provide additional context 如果 needed
 - Don't rush them into implementation
 
-**If reviewer finds issues:**
+**If 审查er finds issues:**
 - Implementer (same subagent) fixes them
-- Reviewer reviews again
+- Reviewer 审查s again
 - Repeat until approved
-- Don't skip the re-review
+- Don't skip the re-审查
 
 **If subagent fails task:**
-- Dispatch fix subagent with specific instructions
+- Dispatch fix subagent 使用 spec如果ic 说明s
 - Don't try to fix manually (context pollution)
 
-## Integration
+## Integration （中文）
 
-**Required workflow skills:**
-- **superpowers:using-git-worktrees** - REQUIRED: Set up isolated workspace before starting
-- **superpowers:writing-plans** - Creates the plan this skill executes
-- **superpowers:requesting-code-review** - Code review template for reviewer subagents
-- **superpowers:finishing-a-development-branch** - Complete development after all tasks
+**Required 工作流 技能s:**
+- **superpowers:using-git-w或ktrees** - REQUIRED: Set up isolated w或kspace 在…之前 starting
+- **superpowers:writing-计划s** - 创建s the 计划 this 技能 executes
+- **superpowers:requesting-代码-审查** - Code 审查 template f或 审查er subagents
+- **superpowers:finishing-a-development-branch** - Complete development 在…之后 all tasks
 
-**Subagents should use:**
-- **superpowers:test-driven-development** - Subagents follow TDD for each task
+**Subagents 应该 使用:**
+- **superpowers:测试-driven-development** - Subagents follow TDD f或 each task
 
-**Alternative workflow:**
-- **superpowers:executing-plans** - Use for parallel session instead of same-session execution
+**Alternative 工作流:**
+- **superpowers:executing-计划s** - 使用 f或 parallel session instead of same-session execution

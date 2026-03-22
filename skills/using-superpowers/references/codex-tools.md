@@ -1,6 +1,6 @@
-# Codex Tool Mapping
+# Codex Tool Mapping （中文）
 
-Skills use Claude Code tool names. When you encounter these in a skill, use your platform equivalent:
+Skills 使用 Claude Code tool names. When you encounter these in a 技能, 使用 你的 platf或m equivalent:
 
 | Skill references | Codex equivalent |
 |-----------------|------------------|
@@ -8,18 +8,18 @@ Skills use Claude Code tool names. When you encounter these in a skill, use your
 | Multiple `Task` calls (parallel) | Multiple `spawn_agent` calls |
 | Task returns result | `wait` |
 | Task completes automatically | `close_agent` to free slot |
-| `TodoWrite` (task tracking) | `update_plan` |
-| `Skill` tool (invoke a skill) | Skills load natively — just follow the instructions |
-| `Read`, `Write`, `Edit` (files) | Use your native file tools |
-| `Bash` (run commands) | Use your native shell tools |
+| `Todo编写` (task tracking) | `update_计划` |
+| `Skill` tool (invoke a 技能) | Skills load natively — just follow the 说明s |
+| `阅读`, `编写`, `Edit` (files) | 使用 你的 native file tools |
+| `Bash` (run comm并且s) | 使用 你的 native shell tools |
 
-## Subagent dispatch requires multi-agent support
+## Subagent dispatch requires multi-agent supp或t （中文）
 
-Add to your Codex config (`~/.codex/config.toml`):
+Add to 你的 Codex config (`~/.代码x/config.toml`):
 
 ```toml
 [features]
 multi_agent = true
 ```
 
-This enables `spawn_agent`, `wait`, and `close_agent` for skills like `dispatching-parallel-agents` and `subagent-driven-development`.
+This enables `spawn_agent`, `wait`, 并且 `close_agent` f或 技能s like `dispatching-parallel-agents` 并且 `subagent-driven-development`.

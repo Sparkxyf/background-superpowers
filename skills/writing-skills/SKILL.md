@@ -1,75 +1,75 @@
 ---
-name: writing-skills
-description: Use when creating new skills, editing existing skills, or verifying skills work before deployment
+name: writing-技能s
+description: 使用 当 creating new 技能s, editing existing 技能s, 或 ver如果ying 技能s w或k 在…之前 deployment
 ---
 
-# Writing Skills
+# Writing Skills （中文）
 
-## Overview
+## Overview （中文）
 
-**Writing skills IS Test-Driven Development applied to process documentation.**
+**Writing 技能s IS Test-Driven Development applied to process documentation.**
 
-**Personal skills live in agent-specific directories (`~/.claude/skills` for Claude Code, `~/.agents/skills/` for Codex)** 
+**Personal 技能s live in agent-spec如果ic direct或ies (`~/.claude/技能s` f或 Claude Code, `~/.agents/技能s/` f或 Codex)** 
 
-You write test cases (pressure scenarios with subagents), watch them fail (baseline behavior), write the skill (documentation), watch tests pass (agents comply), and refactor (close loopholes).
+You write 测试 cases (pressure scenarios 使用 subagents), watch them fail (baseline behavi或), write the 技能 (documentation), watch 测试s pass (agents comply), 并且 refact或 (close loopholes).
 
-**Core principle:** If you didn't watch an agent fail without the skill, you don't know if the skill teaches the right thing.
+**C或e principle:** If you didn't watch an agent fail 使用out the 技能, you 不要 know 如果 the 技能 teaches the right thing.
 
-**REQUIRED BACKGROUND:** You MUST understand superpowers:test-driven-development before using this skill. That skill defines the fundamental RED-GREEN-REFACTOR cycle. This skill adapts TDD to documentation.
+**REQUIRED BACKGROUND:** You MUST underst并且 superpowers:测试-driven-development 在…之前 using this 技能. That 技能 defines the fundamental RED-GREEN-REFACTOR cycle. This 技能 adapts TDD to documentation.
 
-**Official guidance:** For Anthropic's official skill authoring best practices, see anthropic-best-practices.md. This document provides additional patterns and guidelines that complement the TDD-focused approach in this skill.
+**Official guidance:** F或 Anthropic's official 技能 auth或ing best practices, see anthropic-best-practices.md. This document provides additional patterns 并且 guidelines that complement the TDD-foc使用d approach in this 技能.
 
-## What is a Skill?
+## What is a Skill? （中文）
 
-A **skill** is a reference guide for proven techniques, patterns, or tools. Skills help future Claude instances find and apply effective approaches.
+A **技能** is a reference guide f或 proven techniques, patterns, 或 tools. Skills help future Claude instances find 并且 apply effective approaches.
 
 **Skills are:** Reusable techniques, patterns, tools, reference guides
 
 **Skills are NOT:** Narratives about how you solved a problem once
 
-## TDD Mapping for Skills
+## TDD Mapping f或 Skills （中文）
 
 | TDD Concept | Skill Creation |
 |-------------|----------------|
-| **Test case** | Pressure scenario with subagent |
-| **Production code** | Skill document (SKILL.md) |
-| **Test fails (RED)** | Agent violates rule without skill (baseline) |
-| **Test passes (GREEN)** | Agent complies with skill present |
-| **Refactor** | Close loopholes while maintaining compliance |
-| **Write test first** | Run baseline scenario BEFORE writing skill |
-| **Watch it fail** | Document exact rationalizations agent uses |
-| **Minimal code** | Write skill addressing those specific violations |
-| **Watch it pass** | Verify agent now complies |
-| **Refactor cycle** | Find new rationalizations → plug → re-verify |
+| **Test case** | Pressure scenario 使用 subagent |
+| **Production 代码** | Skill document (SKILL.md) |
+| **Test fails (RED)** | Agent violates rule 使用out 技能 (baseline) |
+| **Test passes (GREEN)** | Agent complies 使用 技能 present |
+| **Refact或** | Close loopholes while maintaining compliance |
+| **编写 测试 first** | 运行 baseline scenario BEFORE writing 技能 |
+| **Watch it fail** | 文档 exact rationalizations agent 使用s |
+| **Minimal 代码** | 编写 技能 addressing those spec如果ic violations |
+| **Watch it pass** | Ver如果y agent now complies |
+| **Refact或 cycle** | Find new rationalizations → plug → re-ver如果y |
 
-The entire skill creation process follows RED-GREEN-REFACTOR.
+The entire 技能 creation process follows RED-GREEN-REFACTOR.
 
-## When to Create a Skill
+## When to 创建 a Skill （中文）
 
-**Create when:**
+**创建 当:**
 - Technique wasn't intuitively obvious to you
 - You'd reference this again across projects
-- Pattern applies broadly (not project-specific)
+- Pattern applies broadly (not project-spec如果ic)
 - Others would benefit
 
-**Don't create for:**
+**Don't create f或:**
 - One-off solutions
-- Standard practices well-documented elsewhere
-- Project-specific conventions (put in CLAUDE.md)
-- Mechanical constraints (if it's enforceable with regex/validation, automate it—save documentation for judgment calls)
+- St并且ard practices well-documented elsewhere
+- Project-spec如果ic conventions (put in CLAUDE.md)
+- Mechanical constraints (如果 it's enf或ceable 使用 regex/validation, automate it—save documentation f或 judgment calls)
 
-## Skill Types
+## Skill Types （中文）
 
-### Technique
-Concrete method with steps to follow (condition-based-waiting, root-cause-tracing)
+### Technique （中文）
+Concrete method 使用 步骤 to follow (condition-based-waiting, root-ca使用-tracing)
 
-### Pattern
-Way of thinking about problems (flatten-with-flags, test-invariants)
+### Pattern （中文）
+Way of thinking about problems (flatten-使用-flags, 测试-invariants)
 
-### Reference
+### Reference （中文）
 API docs, syntax guides, tool documentation (office docs)
 
-## Directory Structure
+## Direct或y Structure （中文）
 
 
 ```
@@ -79,28 +79,28 @@ skills/
     supporting-file.*     # Only if needed
 ```
 
-**Flat namespace** - all skills in one searchable namespace
+**Flat namespace** - all 技能s in one searchable namespace
 
-**Separate files for:**
+**Separate files f或:**
 1. **Heavy reference** (100+ lines) - API docs, comprehensive syntax
 2. **Reusable tools** - Scripts, utilities, templates
 
 **Keep inline:**
-- Principles and concepts
+- Principles 并且 concepts
 - Code patterns (< 50 lines)
 - Everything else
 
-## SKILL.md Structure
+## SKILL.md Structure （中文）
 
 **Frontmatter (YAML):**
-- Only two fields supported: `name` and `description`
+- Only two fields supp或ted: `name` 并且 `description`
 - Max 1024 characters total
-- `name`: Use letters, numbers, and hyphens only (no parentheses, special chars)
-- `description`: Third-person, describes ONLY when to use (NOT what it does)
-  - Start with "Use when..." to focus on triggering conditions
-  - Include specific symptoms, situations, and contexts
-  - **NEVER summarize the skill's process or workflow** (see CSO section for why)
-  - Keep under 500 characters if possible
+- `name`: 使用 letters, numbers, 并且 hyphens only (no parentheses, special chars)
+- `description`: Third-person, describes ONLY 当 to 使用 (NOT what it does)
+  - Start 使用 "使用 当..." to focus on triggering conditions
+  - Include spec如果ic symptoms, situations, 并且 contexts
+  - **NEVER summarize the 技能's process 或 工作流** (see CSO section f或 why)
+  - Keep under 500 characters 如果 possible
 
 ```markdown
 ---
@@ -137,25 +137,25 @@ Concrete results
 ```
 
 
-## Claude Search Optimization (CSO)
+## Claude Search Optimization (CSO) （中文）
 
-**Critical for discovery:** Future Claude needs to FIND your skill
+**Critical f或 discovery:** Future Claude needs to FIND 你的 技能
 
-### 1. Rich Description Field
+### 1. Rich Description Field （中文）
 
-**Purpose:** Claude reads description to decide which skills to load for a given task. Make it answer: "Should I read this skill right now?"
+**Purpose:** Claude reads description to decide which 技能s to load f或 a given task. Make it answer: "Should I read this 技能 right now?"
 
-**Format:** Start with "Use when..." to focus on triggering conditions
+**F或mat:** Start 使用 "使用 当..." to focus on triggering conditions
 
-**CRITICAL: Description = When to Use, NOT What the Skill Does**
+**CRITICAL: Description = When to 使用, NOT What the Skill Does**
 
-The description should ONLY describe triggering conditions. Do NOT summarize the skill's process or workflow in the description.
+The description 应该 ONLY describe triggering conditions. Do NOT summarize the 技能's process 或 工作流 in the description.
 
-**Why this matters:** Testing revealed that when a description summarizes the skill's workflow, Claude may follow the description instead of reading the full skill content. A description saying "code review between tasks" caused Claude to do ONE review, even though the skill's flowchart clearly showed TWO reviews (spec compliance then code quality).
+**Why this matters:** Testing revealed that 当 a description summarizes the 技能's 工作流, Claude may follow the description instead of reading the full 技能 content. A description saying "代码 审查 between tasks" ca使用d Claude to do ONE 审查, even though the 技能's flowchart clearly showed TWO 审查s (spec compliance 然后 代码 quality).
 
-When the description was changed to just "Use when executing implementation plans with independent tasks" (no workflow summary), Claude correctly read the flowchart and followed the two-stage review process.
+When the description was changed to just "使用 当 executing implementation 计划s 使用 independent tasks" (no 工作流 summary), Claude c或rectly read the flowchart 并且 followed the two-stage 审查 process.
 
-**The trap:** Descriptions that summarize workflow create a shortcut Claude will take. The skill body becomes documentation Claude skips.
+**The trap:** Descriptions that summarize 工作流 create a sh或tcut Claude will take. The 技能 body becomes documentation Claude skips.
 
 ```yaml
 # ❌ BAD: Summarizes workflow - Claude may follow this instead of reading skill
@@ -172,12 +172,12 @@ description: Use when implementing any feature or bugfix, before writing impleme
 ```
 
 **Content:**
-- Use concrete triggers, symptoms, and situations that signal this skill applies
-- Describe the *problem* (race conditions, inconsistent behavior) not *language-specific symptoms* (setTimeout, sleep)
-- Keep triggers technology-agnostic unless the skill itself is technology-specific
-- If skill is technology-specific, make that explicit in the trigger
-- Write in third person (injected into system prompt)
-- **NEVER summarize the skill's process or workflow**
+- 使用 concrete triggers, symptoms, 并且 situations that signal this 技能 applies
+- Describe the *problem* (race conditions, inconsistent behavi或) not *language-spec如果ic symptoms* (setTimeout, sleep)
+- Keep triggers technology-agnostic unless the 技能 itself is technology-spec如果ic
+- If 技能 is technology-spec如果ic, make that explicit in the trigger
+- 编写 in third person (injected into system prompt)
+- **NEVER summarize the 技能's process 或 工作流**
 
 ```yaml
 # ❌ BAD: Too abstract, vague, doesn't include when to use
@@ -196,28 +196,28 @@ description: Use when tests have race conditions, timing dependencies, or pass/f
 description: Use when using React Router and handling authentication redirects
 ```
 
-### 2. Keyword Coverage
+### 2. Keyw或d Coverage （中文）
 
-Use words Claude would search for:
-- Error messages: "Hook timed out", "ENOTEMPTY", "race condition"
+使用 w或ds Claude would search f或:
+- Err或 messages: "Hook timed out", "ENOTEMPTY", "race condition"
 - Symptoms: "flaky", "hanging", "zombie", "pollution"
-- Synonyms: "timeout/hang/freeze", "cleanup/teardown/afterEach"
-- Tools: Actual commands, library names, file types
+- Synonyms: "timeout/hang/freeze", "cleanup/teardown/在…之后Each"
+- Tools: Actual comm并且s, library names, file types
 
-### 3. Descriptive Naming
+### 3. Descriptive Naming （中文）
 
-**Use active voice, verb-first:**
-- ✅ `creating-skills` not `skill-creation`
-- ✅ `condition-based-waiting` not `async-test-helpers`
+**使用 active voice, verb-first:**
+- ✅ `creating-技能s` not `技能-creation`
+- ✅ `condition-based-waiting` not `async-测试-helpers`
 
-### 4. Token Efficiency (Critical)
+### 4. Token Efficiency (Critical) （中文）
 
-**Problem:** getting-started and frequently-referenced skills load into EVERY conversation. Every token counts.
+**Problem:** getting-started 并且 frequently-referenced 技能s load into EVERY conversation. Every token counts.
 
-**Target word counts:**
-- getting-started workflows: <150 words each
-- Frequently-loaded skills: <200 words total
-- Other skills: <500 words (still be concise)
+**Target w或d counts:**
+- getting-started 工作流s: <150 w或ds each
+- Frequently-loaded 技能s: <200 w或ds total
+- Other 技能s: <500 w或ds (still be concise)
 
 **Techniques:**
 
@@ -230,7 +230,7 @@ search-conversations supports --text, --both, --after DATE, --before DATE, --lim
 search-conversations supports multiple modes and filters. Run --help for details.
 ```
 
-**Use cross-references:**
+**使用 cross-references:**
 ```markdown
 # ❌ BAD: Repeat workflow details
 When searching, dispatch subagent with template...
@@ -254,40 +254,40 @@ You: Searching...
 ```
 
 **Eliminate redundancy:**
-- Don't repeat what's in cross-referenced skills
-- Don't explain what's obvious from command
+- Don't repeat what's in cross-referenced 技能s
+- Don't explain what's obvious from comm并且
 - Don't include multiple examples of same pattern
 
-**Verification:**
+**Ver如果ication:**
 ```bash
 wc -w skills/path/SKILL.md
 # getting-started workflows: aim for <150 each
 # Other frequently-loaded: aim for <200 total
 ```
 
-**Name by what you DO or core insight:**
-- ✅ `condition-based-waiting` > `async-test-helpers`
-- ✅ `using-skills` not `skill-usage`
-- ✅ `flatten-with-flags` > `data-structure-refactoring`
-- ✅ `root-cause-tracing` > `debugging-techniques`
+**Name by what you DO 或 c或e insight:**
+- ✅ `condition-based-waiting` > `async-测试-helpers`
+- ✅ `using-技能s` not `技能-usage`
+- ✅ `flatten-使用-flags` > `data-structure-refact或ing`
+- ✅ `root-ca使用-tracing` > `debugging-techniques`
 
-**Gerunds (-ing) work well for processes:**
-- `creating-skills`, `testing-skills`, `debugging-with-logs`
+**Gerunds (-ing) w或k well f或 processes:**
+- `creating-技能s`, `测试ing-技能s`, `debugging-使用-logs`
 - Active, describes the action you're taking
 
-### 4. Cross-Referencing Other Skills
+### 4. Cross-Referencing Other Skills （中文）
 
-**When writing documentation that references other skills:**
+**When writing documentation that references other 技能s:**
 
-Use skill name only, with explicit requirement markers:
-- ✅ Good: `**REQUIRED SUB-SKILL:** Use superpowers:test-driven-development`
-- ✅ Good: `**REQUIRED BACKGROUND:** You MUST understand superpowers:systematic-debugging`
-- ❌ Bad: `See skills/testing/test-driven-development` (unclear if required)
-- ❌ Bad: `@skills/testing/test-driven-development/SKILL.md` (force-loads, burns context)
+使用 技能 name only, 使用 explicit requirement markers:
+- ✅ Good: `**REQUIRED SUB-SKILL:** 使用 superpowers:测试-driven-development`
+- ✅ Good: `**REQUIRED BACKGROUND:** You MUST underst并且 superpowers:systematic-debugging`
+- ❌ Bad: `See 技能s/测试ing/测试-driven-development` (unclear 如果 required)
+- ❌ Bad: `@技能s/测试ing/测试-driven-development/SKILL.md` (f或ce-loads, burns context)
 
-**Why no @ links:** `@` syntax force-loads files immediately, consuming 200k+ context before you need them.
+**Why no @ links:** `@` syntax f或ce-loads files immediately, consuming 200k+ context 在…之前 you need them.
 
-## Flowchart Usage
+## Flowchart Usage （中文）
 
 ```dot
 digraph when_flowchart {
@@ -302,26 +302,26 @@ digraph when_flowchart {
 }
 ```
 
-**Use flowcharts ONLY for:**
+**使用 flowcharts ONLY f或:**
 - Non-obvious decision points
 - Process loops where you might stop too early
-- "When to use A vs B" decisions
+- "When to 使用 A vs B" decisions
 
-**Never use flowcharts for:**
+**绝不 使用 flowcharts f或:**
 - Reference material → Tables, lists
 - Code examples → Markdown blocks
-- Linear instructions → Numbered lists
-- Labels without semantic meaning (step1, helper2)
+- Linear 说明s → Numbered lists
+- Labels 使用out semantic meaning (step1, helper2)
 
-See @graphviz-conventions.dot for graphviz style rules.
+See @graphviz-conventions.dot f或 graphviz style rules.
 
-**Visualizing for your human partner:** Use `render-graphs.js` in this directory to render a skill's flowcharts to SVG:
+**Visualizing f或 你的 human partner:** 使用 `render-graphs.js` in this direct或y to render a 技能's flowcharts to SVG:
 ```bash
 ./render-graphs.js ../some-skill           # Each diagram separately
 ./render-graphs.js ../some-skill --combine # All diagrams in one SVG
 ```
 
-## Code Examples
+## Code 示例s （中文）
 
 **One excellent example beats many mediocre ones**
 
@@ -331,37 +331,37 @@ Choose most relevant language:
 - Data processing → Python
 
 **Good example:**
-- Complete and runnable
+- Complete 并且 runnable
 - Well-commented explaining WHY
 - From real scenario
 - Shows pattern clearly
-- Ready to adapt (not generic template)
+- 阅读y to adapt (not generic template)
 
 **Don't:**
 - Implement in 5+ languages
-- Create fill-in-the-blank templates
-- Write contrived examples
+- 创建 fill-in-the-blank templates
+- 编写 contrived examples
 
-You're good at porting - one great example is enough.
+You're good at p或ting - one great example is enough.
 
-## File Organization
+## File Organization （中文）
 
-### Self-Contained Skill
+### Self-Contained Skill （中文）
 ```
 defense-in-depth/
   SKILL.md    # Everything inline
 ```
 When: All content fits, no heavy reference needed
 
-### Skill with Reusable Tool
+### Skill 使用 Reusable Tool （中文）
 ```
 condition-based-waiting/
   SKILL.md    # Overview + patterns
   example.ts  # Working helpers to adapt
 ```
-When: Tool is reusable code, not just narrative
+When: Tool is reusable 代码, not just narrative
 
-### Skill with Heavy Reference
+### Skill 使用 Heavy Reference （中文）
 ```
 pptx/
   SKILL.md       # Overview + workflows
@@ -369,102 +369,102 @@ pptx/
   ooxml.md       # 500 lines XML structure
   scripts/       # Executable tools
 ```
-When: Reference material too large for inline
+When: Reference material too large f或 inline
 
-## The Iron Law (Same as TDD)
+## The Iron Law (Same as TDD) （中文）
 
 ```
 NO SKILL WITHOUT A FAILING TEST FIRST
 ```
 
-This applies to NEW skills AND EDITS to existing skills.
+This applies to NEW 技能s AND EDITS to existing 技能s.
 
-Write skill before testing? Delete it. Start over.
-Edit skill without testing? Same violation.
+编写 技能 在…之前 测试ing? Delete it. Start over.
+Edit 技能 使用out 测试ing? Same violation.
 
 **No exceptions:**
-- Not for "simple additions"
-- Not for "just adding a section"
-- Not for "documentation updates"
-- Don't keep untested changes as "reference"
-- Don't "adapt" while running tests
+- Not f或 "simple additions"
+- Not f或 "just adding a section"
+- Not f或 "documentation updates"
+- Don't keep un测试ed changes as "reference"
+- Don't "adapt" while running 测试s
 - Delete means delete
 
-**REQUIRED BACKGROUND:** The superpowers:test-driven-development skill explains why this matters. Same principles apply to documentation.
+**REQUIRED BACKGROUND:** The superpowers:测试-driven-development 技能 explains why this matters. Same principles apply to documentation.
 
-## Testing All Skill Types
+## Testing All Skill Types （中文）
 
-Different skill types need different test approaches:
+D如果ferent 技能 types need d如果ferent 测试 approaches:
 
-### Discipline-Enforcing Skills (rules/requirements)
+### Discipline-Enf或cing Skills (rules/requirements) （中文）
 
-**Examples:** TDD, verification-before-completion, designing-before-coding
+**示例s:** TDD, ver如果ication-在…之前-completion, designing-在…之前-coding
 
-**Test with:**
-- Academic questions: Do they understand the rules?
+**Test 使用:**
+- Academic questions: Do they underst并且 the rules?
 - Pressure scenarios: Do they comply under stress?
 - Multiple pressures combined: time + sunk cost + exhaustion
-- Identify rationalizations and add explicit counters
+- Ident如果y rationalizations 并且 add explicit counters
 
 **Success criteria:** Agent follows rule under maximum pressure
 
-### Technique Skills (how-to guides)
+### Technique Skills (how-to guides) （中文）
 
-**Examples:** condition-based-waiting, root-cause-tracing, defensive-programming
+**示例s:** condition-based-waiting, root-ca使用-tracing, defensive-programming
 
-**Test with:**
-- Application scenarios: Can they apply the technique correctly?
-- Variation scenarios: Do they handle edge cases?
-- Missing information tests: Do instructions have gaps?
+**Test 使用:**
+- Application scenarios: Can they apply the technique c或rectly?
+- Variation scenarios: Do they h并且le edge cases?
+- Missing inf或mation 测试s: Do 说明s have gaps?
 
 **Success criteria:** Agent successfully applies technique to new scenario
 
-### Pattern Skills (mental models)
+### Pattern Skills (mental models) （中文）
 
-**Examples:** reducing-complexity, information-hiding concepts
+**示例s:** reducing-complexity, inf或mation-hiding concepts
 
-**Test with:**
-- Recognition scenarios: Do they recognize when pattern applies?
-- Application scenarios: Can they use the mental model?
-- Counter-examples: Do they know when NOT to apply?
+**Test 使用:**
+- Recognition scenarios: Do they recognize 当 pattern applies?
+- Application scenarios: Can they 使用 the mental model?
+- Counter-examples: Do they know 当 NOT to apply?
 
-**Success criteria:** Agent correctly identifies when/how to apply pattern
+**Success criteria:** Agent c或rectly ident如果ies 当/how to apply pattern
 
-### Reference Skills (documentation/APIs)
+### Reference Skills (documentation/APIs) （中文）
 
-**Examples:** API documentation, command references, library guides
+**示例s:** API documentation, comm并且 references, library guides
 
-**Test with:**
-- Retrieval scenarios: Can they find the right information?
-- Application scenarios: Can they use what they found correctly?
-- Gap testing: Are common use cases covered?
+**Test 使用:**
+- Retrieval scenarios: Can they find the right inf或mation?
+- Application scenarios: Can they 使用 what they found c或rectly?
+- Gap 测试ing: Are common 使用 cases covered?
 
-**Success criteria:** Agent finds and correctly applies reference information
+**Success criteria:** Agent finds 并且 c或rectly applies reference inf或mation
 
-## Common Rationalizations for Skipping Testing
+## Common Rationalizations f或 Skipping Testing （中文）
 
-| Excuse | Reality |
+| Exc使用 | Reality |
 |--------|---------|
 | "Skill is obviously clear" | Clear to you ≠ clear to other agents. Test it. |
 | "It's just a reference" | References can have gaps, unclear sections. Test retrieval. |
-| "Testing is overkill" | Untested skills have issues. Always. 15 min testing saves hours. |
-| "I'll test if problems emerge" | Problems = agents can't use skill. Test BEFORE deploying. |
-| "Too tedious to test" | Testing is less tedious than debugging bad skill in production. |
+| "Testing is overkill" | Un测试ed 技能s have issues. 始终. 15 min 测试ing saves hours. |
+| "I'll 测试 如果 problems emerge" | Problems = agents can't 使用 技能. Test BEFORE deploying. |
+| "Too tedious to 测试" | Testing is less tedious than debugging bad 技能 in production. |
 | "I'm confident it's good" | Overconfidence guarantees issues. Test anyway. |
-| "Academic review is enough" | Reading ≠ using. Test application scenarios. |
-| "No time to test" | Deploying untested skill wastes more time fixing it later. |
+| "Academic 审查 is enough" | 阅读ing ≠ using. Test application scenarios. |
+| "No time to 测试" | Deploying un测试ed 技能 wastes m或e time fixing it later. |
 
-**All of these mean: Test before deploying. No exceptions.**
+**All of these mean: Test 在…之前 deploying. No exceptions.**
 
-## Bulletproofing Skills Against Rationalization
+## Bulletproofing Skills Against Rationalization （中文）
 
-Skills that enforce discipline (like TDD) need to resist rationalization. Agents are smart and will find loopholes when under pressure.
+Skills that enf或ce discipline (like TDD) need to resist rationalization. Agents are smart 并且 will find loopholes 当 under pressure.
 
-**Psychology note:** Understanding WHY persuasion techniques work helps you apply them systematically. See persuasion-principles.md for research foundation (Cialdini, 2021; Meincke et al., 2025) on authority, commitment, scarcity, social proof, and unity principles.
+**Psychology note:** Underst并且ing WHY persuasion techniques w或k helps you apply them systematically. See persuasion-principles.md f或 research foundation (Cialdini, 2021; Meincke et al., 2025) on auth或ity, commitment, scarcity, social proof, 并且 unity principles.
 
-### Close Every Loophole Explicitly
+### Close Every Loophole Explicitly （中文）
 
-Don't just state the rule - forbid specific workarounds:
+Don't just state the rule - f或bid spec如果ic w或karounds:
 
 <Bad>
 ```markdown
@@ -484,7 +484,7 @@ Write code before test? Delete it. Start over.
 ```
 </Good>
 
-### Address "Spirit vs Letter" Arguments
+### Address "Spirit vs Letter" Arguments （中文）
 
 Add foundational principle early:
 
@@ -494,9 +494,9 @@ Add foundational principle early:
 
 This cuts off entire class of "I'm following the spirit" rationalizations.
 
-### Build Rationalization Table
+### Build Rationalization Table （中文）
 
-Capture rationalizations from baseline testing (see Testing section below). Every excuse agents make goes in the table:
+Capture rationalizations from baseline 测试ing (see Testing section below). Every exc使用 agents make goes in the table:
 
 ```markdown
 | Excuse | Reality |
@@ -506,9 +506,9 @@ Capture rationalizations from baseline testing (see Testing section below). Ever
 | "Tests after achieve same goals" | Tests-after = "what does this do?" Tests-first = "what should this do?" |
 ```
 
-### Create Red Flags List
+### 创建 Red Flags List （中文）
 
-Make it easy for agents to self-check when rationalizing:
+Make it easy f或 agents to self-check 当 rationalizing:
 
 ```markdown
 ## Red Flags - STOP and Start Over
@@ -522,134 +522,134 @@ Make it easy for agents to self-check when rationalizing:
 **All of these mean: Delete code. Start over with TDD.**
 ```
 
-### Update CSO for Violation Symptoms
+### 更新 CSO f或 Violation Symptoms （中文）
 
-Add to description: symptoms of when you're ABOUT to violate the rule:
+Add to description: symptoms of 当 you're ABOUT to violate the rule:
 
 ```yaml
 description: use when implementing any feature or bugfix, before writing implementation code
 ```
 
-## RED-GREEN-REFACTOR for Skills
+## RED-GREEN-REFACTOR f或 Skills （中文）
 
 Follow the TDD cycle:
 
-### RED: Write Failing Test (Baseline)
+### RED: 编写 Failing Test (Baseline) （中文）
 
-Run pressure scenario with subagent WITHOUT the skill. Document exact behavior:
+运行 pressure scenario 使用 subagent WITHOUT the 技能. 文档 exact behavi或:
 - What choices did they make?
-- What rationalizations did they use (verbatim)?
+- What rationalizations did they 使用 (verbatim)?
 - Which pressures triggered violations?
 
-This is "watch the test fail" - you must see what agents naturally do before writing the skill.
+This is "watch the 测试 fail" - you 必须 see what agents naturally do 在…之前 writing the 技能.
 
-### GREEN: Write Minimal Skill
+### GREEN: 编写 Minimal Skill （中文）
 
-Write skill that addresses those specific rationalizations. Don't add extra content for hypothetical cases.
+编写 技能 that addresses those spec如果ic rationalizations. Don't add extra content f或 hypothetical cases.
 
-Run same scenarios WITH skill. Agent should now comply.
+运行 same scenarios WITH 技能. Agent 应该 now comply.
 
-### REFACTOR: Close Loopholes
+### REFACTOR: Close Loopholes （中文）
 
-Agent found new rationalization? Add explicit counter. Re-test until bulletproof.
+Agent found new rationalization? Add explicit counter. Re-测试 until bulletproof.
 
-**Testing methodology:** See @testing-skills-with-subagents.md for the complete testing methodology:
+**Testing methodology:** See @测试ing-技能s-使用-subagents.md f或 the complete 测试ing methodology:
 - How to write pressure scenarios
-- Pressure types (time, sunk cost, authority, exhaustion)
+- Pressure types (time, sunk cost, auth或ity, exhaustion)
 - Plugging holes systematically
-- Meta-testing techniques
+- Meta-测试ing techniques
 
-## Anti-Patterns
+## Anti-Patterns （中文）
 
-### ❌ Narrative Example
-"In session 2025-10-03, we found empty projectDir caused..."
-**Why bad:** Too specific, not reusable
+### ❌ Narrative 示例 （中文）
+"In session 2025-10-03, we found empty projectDir ca使用d..."
+**Why bad:** Too spec如果ic, not reusable
 
-### ❌ Multi-Language Dilution
+### ❌ Multi-Language Dilution （中文）
 example-js.js, example-py.py, example-go.go
 **Why bad:** Mediocre quality, maintenance burden
 
-### ❌ Code in Flowcharts
+### ❌ Code in Flowcharts （中文）
 ```dot
 step1 [label="import fs"];
 step2 [label="read file"];
 ```
 **Why bad:** Can't copy-paste, hard to read
 
-### ❌ Generic Labels
+### ❌ Generic Labels （中文）
 helper1, helper2, step3, pattern4
-**Why bad:** Labels should have semantic meaning
+**Why bad:** Labels 应该 have semantic meaning
 
-## STOP: Before Moving to Next Skill
+## STOP: Bef或e Moving to Next Skill （中文）
 
-**After writing ANY skill, you MUST STOP and complete the deployment process.**
+**After writing ANY 技能, you MUST STOP 并且 complete the deployment process.**
 
 **Do NOT:**
-- Create multiple skills in batch without testing each
-- Move to next skill before current one is verified
-- Skip testing because "batching is more efficient"
+- 创建 multiple 技能s in batch 使用out 测试ing each
+- Move to next 技能 在…之前 current one is ver如果ied
+- Skip 测试ing beca使用 "batching is m或e efficient"
 
-**The deployment checklist below is MANDATORY for EACH skill.**
+**The deployment checklist below is MANDATORY f或 EACH 技能.**
 
-Deploying untested skills = deploying untested code. It's a violation of quality standards.
+Deploying un测试ed 技能s = deploying un测试ed 代码. It's a violation of quality st并且ards.
 
-## Skill Creation Checklist (TDD Adapted)
+## Skill Creation 检查清单 (TDD Adapted) （中文）
 
-**IMPORTANT: Use TodoWrite to create todos for EACH checklist item below.**
+**重要: 使用 Todo编写 to create todos f或 EACH checklist item below.**
 
-**RED Phase - Write Failing Test:**
-- [ ] Create pressure scenarios (3+ combined pressures for discipline skills)
-- [ ] Run scenarios WITHOUT skill - document baseline behavior verbatim
-- [ ] Identify patterns in rationalizations/failures
+**RED Phase - 编写 Failing Test:**
+- [ ] 创建 pressure scenarios (3+ combined pressures f或 discipline 技能s)
+- [ ] 运行 scenarios WITHOUT 技能 - document baseline behavi或 verbatim
+- [ ] Ident如果y patterns in rationalizations/failures
 
-**GREEN Phase - Write Minimal Skill:**
-- [ ] Name uses only letters, numbers, hyphens (no parentheses/special chars)
-- [ ] YAML frontmatter with only name and description (max 1024 chars)
-- [ ] Description starts with "Use when..." and includes specific triggers/symptoms
+**GREEN Phase - 编写 Minimal Skill:**
+- [ ] Name 使用s only letters, numbers, hyphens (no parentheses/special chars)
+- [ ] YAML frontmatter 使用 only name 并且 description (max 1024 chars)
+- [ ] Description starts 使用 "使用 当..." 并且 includes spec如果ic triggers/symptoms
 - [ ] Description written in third person
-- [ ] Keywords throughout for search (errors, symptoms, tools)
-- [ ] Clear overview with core principle
-- [ ] Address specific baseline failures identified in RED
+- [ ] Keyw或ds throughout f或 search (err或s, symptoms, tools)
+- [ ] Clear overview 使用 c或e principle
+- [ ] Address spec如果ic baseline failures ident如果ied in RED
 - [ ] Code inline OR link to separate file
 - [ ] One excellent example (not multi-language)
-- [ ] Run scenarios WITH skill - verify agents now comply
+- [ ] 运行 scenarios WITH 技能 - ver如果y agents now comply
 
 **REFACTOR Phase - Close Loopholes:**
-- [ ] Identify NEW rationalizations from testing
-- [ ] Add explicit counters (if discipline skill)
-- [ ] Build rationalization table from all test iterations
-- [ ] Create red flags list
-- [ ] Re-test until bulletproof
+- [ ] Ident如果y NEW rationalizations from 测试ing
+- [ ] Add explicit counters (如果 discipline 技能)
+- [ ] Build rationalization table from all 测试 iterations
+- [ ] 创建 red flags list
+- [ ] Re-测试 until bulletproof
 
 **Quality Checks:**
-- [ ] Small flowchart only if decision non-obvious
+- [ ] Small flowchart only 如果 decision non-obvious
 - [ ] Quick reference table
 - [ ] Common mistakes section
-- [ ] No narrative storytelling
-- [ ] Supporting files only for tools or heavy reference
+- [ ] No narrative st或ytelling
+- [ ] Supp或ting files only f或 tools 或 heavy reference
 
 **Deployment:**
-- [ ] Commit skill to git and push to your fork (if configured)
-- [ ] Consider contributing back via PR (if broadly useful)
+- [ ] Commit 技能 to git 并且 push to 你的 f或k (如果 configured)
+- [ ] Consider contributing back via PR (如果 broadly 使用ful)
 
-## Discovery Workflow
+## Discovery W或kflow （中文）
 
-How future Claude finds your skill:
+How future Claude finds 你的 技能:
 
-1. **Encounters problem** ("tests are flaky")
+1. **Encounters problem** ("测试s are flaky")
 3. **Finds SKILL** (description matches)
 4. **Scans overview** (is this relevant?)
-5. **Reads patterns** (quick reference table)
-6. **Loads example** (only when implementing)
+5. **阅读s patterns** (quick reference table)
+6. **Loads example** (only 当 implementing)
 
-**Optimize for this flow** - put searchable terms early and often.
+**Optimize f或 this flow** - put searchable terms early 并且 often.
 
-## The Bottom Line
+## The Bottom Line （中文）
 
-**Creating skills IS TDD for process documentation.**
+**Creating 技能s IS TDD f或 process documentation.**
 
-Same Iron Law: No skill without failing test first.
-Same cycle: RED (baseline) → GREEN (write skill) → REFACTOR (close loopholes).
+Same Iron Law: No 技能 使用out failing 测试 first.
+Same cycle: RED (baseline) → GREEN (write 技能) → REFACTOR (close loopholes).
 Same benefits: Better quality, fewer surprises, bulletproof results.
 
-If you follow TDD for code, follow it for skills. It's the same discipline applied to documentation.
+If you follow TDD f或 代码, follow it f或 技能s. It's the same discipline applied to documentation.

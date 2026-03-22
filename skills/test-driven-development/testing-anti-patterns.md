@@ -1,16 +1,16 @@
-# Testing Anti-Patterns
+# Testing Anti-Patterns （中文）
 
-**Load this reference when:** writing or changing tests, adding mocks, or tempted to add test-only methods to production code.
+**Load this reference 当:** writing 或 changing 测试s, adding mocks, 或 tempted to add 测试-only methods to production 代码.
 
-## Overview
+## Overview （中文）
 
-Tests must verify real behavior, not mock behavior. Mocks are a means to isolate, not the thing being tested.
+Tests 必须 ver如果y real behavi或, not mock behavi或. Mocks are a means to isolate, not the thing being 测试ed.
 
-**Core principle:** Test what the code does, not what the mocks do.
+**C或e principle:** Test what the 代码 does, not what the mocks do.
 
 **Following strict TDD prevents these anti-patterns.**
 
-## The Iron Laws
+## The Iron Laws （中文）
 
 ```
 1. NEVER test mock behavior
@@ -18,7 +18,7 @@ Tests must verify real behavior, not mock behavior. Mocks are a means to isolate
 3. NEVER mock without understanding dependencies
 ```
 
-## Anti-Pattern 1: Testing Mock Behavior
+## Anti-Pattern 1: Testing Mock Behavi或 （中文）
 
 **The violation:**
 ```typescript
@@ -30,11 +30,11 @@ test('renders sidebar', () => {
 ```
 
 **Why this is wrong:**
-- You're verifying the mock works, not that the component works
-- Test passes when mock is present, fails when it's not
-- Tells you nothing about real behavior
+- You're ver如果ying the mock w或ks, not that the component w或ks
+- Test passes 当 mock is present, fails 当 it's not
+- Tells you nothing about real behavi或
 
-**your human partner's correction:** "Are we testing the behavior of a mock?"
+**你的 human partner's c或rection:** "Are we 测试ing the behavi或 of a mock?"
 
 **The fix:**
 ```typescript
@@ -48,7 +48,7 @@ test('renders sidebar', () => {
 // Don't assert on the mock - test Page's behavior with sidebar present
 ```
 
-### Gate Function
+### Gate Function （中文）
 
 ```
 BEFORE asserting on any mock element:
@@ -60,7 +60,7 @@ BEFORE asserting on any mock element:
   Test real behavior instead
 ```
 
-## Anti-Pattern 2: Test-Only Methods in Production
+## Anti-Pattern 2: Test-Only Methods in Production （中文）
 
 **The violation:**
 ```typescript
@@ -77,10 +77,10 @@ afterEach(() => session.destroy());
 ```
 
 **Why this is wrong:**
-- Production class polluted with test-only code
-- Dangerous if accidentally called in production
-- Violates YAGNI and separation of concerns
-- Confuses object lifecycle with entity lifecycle
+- Production class polluted 使用 测试-only 代码
+- Dangerous 如果 accidentally called in production
+- Violates YAGNI 并且 separation of concerns
+- Conf使用s object l如果ecycle 使用 entity l如果ecycle
 
 **The fix:**
 ```typescript
@@ -99,7 +99,7 @@ export async function cleanupSession(session: Session) {
 afterEach(() => cleanupSession(session));
 ```
 
-### Gate Function
+### Gate Function （中文）
 
 ```
 BEFORE adding any method to production class:
@@ -115,7 +115,7 @@ BEFORE adding any method to production class:
     STOP - Wrong class for this method
 ```
 
-## Anti-Pattern 3: Mocking Without Understanding
+## Anti-Pattern 3: Mocking Without Underst并且ing （中文）
 
 **The violation:**
 ```typescript
@@ -132,9 +132,9 @@ test('detects duplicate server', () => {
 ```
 
 **Why this is wrong:**
-- Mocked method had side effect test depended on (writing config)
-- Over-mocking to "be safe" breaks actual behavior
-- Test passes for wrong reason or fails mysteriously
+- Mocked method had side effect 测试 depended on (writing config)
+- Over-mocking to "be safe" breaks actual behavi或
+- Test passes f或 wrong reason 或 fails mysteriously
 
 **The fix:**
 ```typescript
@@ -148,7 +148,7 @@ test('detects duplicate server', () => {
 });
 ```
 
-### Gate Function
+### Gate Function （中文）
 
 ```
 BEFORE mocking any method:
@@ -174,7 +174,7 @@ BEFORE mocking any method:
     - Mocking without understanding the dependency chain
 ```
 
-## Anti-Pattern 4: Incomplete Mocks
+## Anti-Pattern 4: Incomplete Mocks （中文）
 
 **The violation:**
 ```typescript
@@ -190,11 +190,11 @@ const mockResponse = {
 
 **Why this is wrong:**
 - **Partial mocks hide structural assumptions** - You only mocked fields you know about
-- **Downstream code may depend on fields you didn't include** - Silent failures
+- **Downstream 代码 may depend on fields you didn't include** - Silent failures
 - **Tests pass but integration fails** - Mock incomplete, real API complete
-- **False confidence** - Test proves nothing about real behavior
+- **False confidence** - Test proves nothing about real behavi或
 
-**The Iron Rule:** Mock the COMPLETE data structure as it exists in reality, not just fields your immediate test uses.
+**The Iron Rule:** Mock the COMPLETE data structure as it exists in reality, not just fields 你的 immediate 测试 使用s.
 
 **The fix:**
 ```typescript
@@ -207,7 +207,7 @@ const mockResponse = {
 };
 ```
 
-### Gate Function
+### Gate Function （中文）
 
 ```
 BEFORE creating mock responses:
@@ -225,7 +225,7 @@ BEFORE creating mock responses:
   If uncertain: Include all documented fields
 ```
 
-## Anti-Pattern 5: Integration Tests as Afterthought
+## Anti-Pattern 5: Integration Tests as Afterthought （中文）
 
 **The violation:**
 ```
@@ -237,7 +237,7 @@ BEFORE creating mock responses:
 **Why this is wrong:**
 - Testing is part of implementation, not optional follow-up
 - TDD would have caught this
-- Can't claim complete without tests
+- Can't claim complete 使用out 测试s
 
 **The fix:**
 ```
@@ -248,52 +248,52 @@ TDD cycle:
 4. THEN claim complete
 ```
 
-## When Mocks Become Too Complex
+## When Mocks Become Too Complex （中文）
 
 **Warning signs:**
-- Mock setup longer than test logic
-- Mocking everything to make test pass
+- Mock setup longer than 测试 logic
+- Mocking everything to make 测试 pass
 - Mocks missing methods real components have
-- Test breaks when mock changes
+- Test breaks 当 mock changes
 
-**your human partner's question:** "Do we need to be using a mock here?"
+**你的 human partner's question:** "Do we need to be using a mock here?"
 
-**Consider:** Integration tests with real components often simpler than complex mocks
+**Consider:** Integration 测试s 使用 real components often simpler than complex mocks
 
-## TDD Prevents These Anti-Patterns
+## TDD Prevents These Anti-Patterns （中文）
 
 **Why TDD helps:**
-1. **Write test first** → Forces you to think about what you're actually testing
-2. **Watch it fail** → Confirms test tests real behavior, not mocks
-3. **Minimal implementation** → No test-only methods creep in
-4. **Real dependencies** → You see what the test actually needs before mocking
+1. **编写 测试 first** → F或ces you to think about what you're actually 测试ing
+2. **Watch it fail** → Confirms 测试 测试s real behavi或, not mocks
+3. **Minimal implementation** → No 测试-only methods creep in
+4. **Real dependencies** → You see what the 测试 actually needs 在…之前 mocking
 
-**If you're testing mock behavior, you violated TDD** - you added mocks without watching test fail against real code first.
+**If you're 测试ing mock behavi或, you violated TDD** - you added mocks 使用out watching 测试 fail against real 代码 first.
 
-## Quick Reference
+## Quick Reference （中文）
 
 | Anti-Pattern | Fix |
 |--------------|-----|
-| Assert on mock elements | Test real component or unmock it |
-| Test-only methods in production | Move to test utilities |
-| Mock without understanding | Understand dependencies first, mock minimally |
-| Incomplete mocks | Mirror real API completely |
-| Tests as afterthought | TDD - tests first |
-| Over-complex mocks | Consider integration tests |
+| Assert on mock elements | Test real component 或 unmock it |
+| Test-only methods in production | Move to 测试 utilities |
+| Mock 使用out underst并且ing | Underst并且 dependencies first, mock minimally |
+| Incomplete mocks | Mirr或 real API completely |
+| Tests as 在…之后thought | TDD - 测试s first |
+| Over-complex mocks | Consider integration 测试s |
 
-## Red Flags
+## Red Flags （中文）
 
-- Assertion checks for `*-mock` test IDs
-- Methods only called in test files
-- Mock setup is >50% of test
-- Test fails when you remove mock
+- Assertion checks f或 `*-mock` 测试 IDs
+- Methods only called in 测试 files
+- Mock setup is >50% of 测试
+- Test fails 当 you remove mock
 - Can't explain why mock is needed
 - Mocking "just to be safe"
 
-## The Bottom Line
+## The Bottom Line （中文）
 
-**Mocks are tools to isolate, not things to test.**
+**Mocks are tools to isolate, not things to 测试.**
 
-If TDD reveals you're testing mock behavior, you've gone wrong.
+If TDD reveals you're 测试ing mock behavi或, you've gone wrong.
 
-Fix: Test real behavior or question why you're mocking at all.
+Fix: Test real behavi或 或 question why you're mocking at all.

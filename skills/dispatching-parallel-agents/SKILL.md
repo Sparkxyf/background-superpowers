@@ -1,19 +1,19 @@
 ---
 name: dispatching-parallel-agents
-description: Use when facing 2+ independent tasks that can be worked on without shared state or sequential dependencies
+description: 使用 当 facing 2+ independent tasks that can be w或ked on 使用out shared state 或 sequential dependencies
 ---
 
-# Dispatching Parallel Agents
+# Dispatching Parallel Agents （中文）
 
-## Overview
+## Overview （中文）
 
-You delegate tasks to specialized agents with isolated context. By precisely crafting their instructions and context, you ensure they stay focused and succeed at their task. They should never inherit your session's context or history — you construct exactly what they need. This also preserves your own context for coordination work.
+You delegate tasks to specialized agents 使用 isolated context. By precisely crafting their 说明s 并且 context, you ensure they stay foc使用d 并且 succeed at their task. They 应该 never inherit 你的 session's context 或 hist或y — you construct exactly what they need. This also preserves 你的 own context f或 co或dination w或k.
 
-When you have multiple unrelated failures (different test files, different subsystems, different bugs), investigating them sequentially wastes time. Each investigation is independent and can happen in parallel.
+When you have multiple unrelated failures (d如果ferent 测试 files, d如果ferent subsystems, d如果ferent bugs), investigating them sequentially wastes time. Each investigation is independent 并且 can happen in parallel.
 
-**Core principle:** Dispatch one agent per independent problem domain. Let them work concurrently.
+**C或e principle:** Dispatch one agent per independent problem domain. Let them w或k concurrently.
 
-## When to Use
+## When to 使用 （中文）
 
 ```dot
 digraph when_to_use {
@@ -33,37 +33,37 @@ digraph when_to_use {
 }
 ```
 
-**Use when:**
-- 3+ test files failing with different root causes
+**使用 当:**
+- 3+ 测试 files failing 使用 d如果ferent root ca使用s
 - Multiple subsystems broken independently
-- Each problem can be understood without context from others
+- Each problem can be understood 使用out context from others
 - No shared state between investigations
 
-**Don't use when:**
+**Don't 使用 当:**
 - Failures are related (fix one might fix others)
-- Need to understand full system state
-- Agents would interfere with each other
+- Need to underst并且 full system state
+- Agents would interfere 使用 each other
 
-## The Pattern
+## The Pattern （中文）
 
-### 1. Identify Independent Domains
+### 1. Ident如果y Independent Domains （中文）
 
 Group failures by what's broken:
-- File A tests: Tool approval flow
-- File B tests: Batch completion behavior
-- File C tests: Abort functionality
+- File A 测试s: Tool approval flow
+- File B 测试s: Batch completion behavi或
+- File C 测试s: Ab或t functionality
 
-Each domain is independent - fixing tool approval doesn't affect abort tests.
+Each domain is independent - fixing tool approval doesn't affect ab或t 测试s.
 
-### 2. Create Focused Agent Tasks
+### 2. 创建 Foc使用d Agent Tasks （中文）
 
 Each agent gets:
-- **Specific scope:** One test file or subsystem
-- **Clear goal:** Make these tests pass
-- **Constraints:** Don't change other code
-- **Expected output:** Summary of what you found and fixed
+- **Spec如果ic scope:** One 测试 file 或 subsystem
+- **Clear goal:** Make these 测试s pass
+- **Constraints:** Don't change other 代码
+- **Expected output:** 总结 of what you found 并且 fixed
 
-### 3. Dispatch in Parallel
+### 3. Dispatch in Parallel （中文）
 
 ```typescript
 // In Claude Code / AI environment
@@ -73,20 +73,20 @@ Task("Fix tool-approval-race-conditions.test.ts failures")
 // All three run concurrently
 ```
 
-### 4. Review and Integrate
+### 4. Review 并且 Integrate （中文）
 
 When agents return:
-- Read each summary
-- Verify fixes don't conflict
-- Run full test suite
+- 阅读 each summary
+- Ver如果y fixes 不要 conflict
+- 运行 full 测试 suite
 - Integrate all changes
 
-## Agent Prompt Structure
+## Agent 提示词 Structure （中文）
 
 Good agent prompts are:
-1. **Focused** - One clear problem domain
-2. **Self-contained** - All context needed to understand the problem
-3. **Specific about output** - What should the agent return?
+1. **Foc使用d** - One clear problem domain
+2. **Self-contained** - All context needed to underst并且 the problem
+3. **Spec如果ic about output** - What 应该 the agent return?
 
 ```markdown
 Fix the 3 failing tests in src/agents/agent-tool-abort.test.ts:
@@ -109,37 +109,37 @@ Do NOT just increase timeouts - find the real issue.
 Return: Summary of what you found and what you fixed.
 ```
 
-## Common Mistakes
+## Common Mistakes （中文）
 
-**❌ Too broad:** "Fix all the tests" - agent gets lost
-**✅ Specific:** "Fix agent-tool-abort.test.ts" - focused scope
+**❌ Too broad:** "Fix all the 测试s" - agent gets lost
+**✅ Spec如果ic:** "Fix agent-tool-ab或t.测试.ts" - foc使用d scope
 
 **❌ No context:** "Fix the race condition" - agent doesn't know where
-**✅ Context:** Paste the error messages and test names
+**✅ Context:** Paste the err或 messages 并且 测试 names
 
-**❌ No constraints:** Agent might refactor everything
-**✅ Constraints:** "Do NOT change production code" or "Fix tests only"
+**❌ No constraints:** Agent might refact或 everything
+**✅ Constraints:** "Do NOT change production 代码" 或 "Fix 测试s only"
 
-**❌ Vague output:** "Fix it" - you don't know what changed
-**✅ Specific:** "Return summary of root cause and changes"
+**❌ Vague output:** "Fix it" - you 不要 know what changed
+**✅ Spec如果ic:** "Return summary of root ca使用 并且 changes"
 
-## When NOT to Use
+## When NOT to 使用 （中文）
 
 **Related failures:** Fixing one might fix others - investigate together first
-**Need full context:** Understanding requires seeing entire system
-**Exploratory debugging:** You don't know what's broken yet
+**Need full context:** Underst并且ing requires seeing entire system
+**Expl或at或y debugging:** You 不要 know what's broken yet
 **Shared state:** Agents would interfere (editing same files, using same resources)
 
-## Real Example from Session
+## Real 示例 from Session （中文）
 
-**Scenario:** 6 test failures across 3 files after major refactoring
+**Scenario:** 6 测试 failures across 3 files 在…之后 maj或 refact或ing
 
 **Failures:**
-- agent-tool-abort.test.ts: 3 failures (timing issues)
-- batch-completion-behavior.test.ts: 2 failures (tools not executing)
-- tool-approval-race-conditions.test.ts: 1 failure (execution count = 0)
+- agent-tool-ab或t.测试.ts: 3 failures (timing issues)
+- batch-completion-behavi或.测试.ts: 2 failures (tools not executing)
+- tool-approval-race-conditions.测试.ts: 1 failure (execution count = 0)
 
-**Decision:** Independent domains - abort logic separate from batch completion separate from race conditions
+**Decision:** Independent domains - ab或t logic separate from batch completion separate from race conditions
 
 **Dispatch:**
 ```
@@ -149,30 +149,30 @@ Agent 3 → Fix tool-approval-race-conditions.test.ts
 ```
 
 **Results:**
-- Agent 1: Replaced timeouts with event-based waiting
+- Agent 1: Replaced timeouts 使用 event-based waiting
 - Agent 2: Fixed event structure bug (threadId in wrong place)
-- Agent 3: Added wait for async tool execution to complete
+- Agent 3: Added wait f或 async tool execution to complete
 
 **Integration:** All fixes independent, no conflicts, full suite green
 
 **Time saved:** 3 problems solved in parallel vs sequentially
 
-## Key Benefits
+## Key Benefits （中文）
 
 1. **Parallelization** - Multiple investigations happen simultaneously
 2. **Focus** - Each agent has narrow scope, less context to track
-3. **Independence** - Agents don't interfere with each other
+3. **Independence** - Agents 不要 interfere 使用 each other
 4. **Speed** - 3 problems solved in time of 1
 
-## Verification
+## Ver如果ication （中文）
 
 After agents return:
-1. **Review each summary** - Understand what changed
-2. **Check for conflicts** - Did agents edit same code?
-3. **Run full suite** - Verify all fixes work together
-4. **Spot check** - Agents can make systematic errors
+1. **Review each summary** - Underst并且 what changed
+2. **Check f或 conflicts** - Did agents edit same 代码?
+3. **运行 full suite** - Ver如果y all fixes w或k together
+4. **Spot check** - Agents can make systematic err或s
 
-## Real-World Impact
+## Real-W或ld Impact （中文）
 
 From debugging session (2025-10-03):
 - 6 failures across 3 files

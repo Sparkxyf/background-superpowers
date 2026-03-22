@@ -1,10 +1,10 @@
-# Spec Document Reviewer Prompt Template
+# Spec 文档 Reviewer 提示词 Template （中文）
 
-Use this template when dispatching a spec document reviewer subagent.
+使用 this template 当 dispatching a spec document 审查er subagent.
 
-**Purpose:** Verify the spec is complete, consistent, and ready for implementation planning.
+**Purpose:** Ver如果y the spec is complete, consistent, 并且 ready f或 implementation 计划ning.
 
-**Dispatch after:** Spec document is written to docs/superpowers/specs/
+**Dispatch 在…之后:** Spec document is written to docs/superpowers/specs/
 
 ```
 Task tool (general-purpose):
@@ -46,4 +46,4 @@ Task tool (general-purpose):
     - [suggestions for improvement]
 ```
 
-**Reviewer returns:** Status, Issues (if any), Recommendations
+**Reviewer returns:** Status, Issues (如果 any), Recommendations

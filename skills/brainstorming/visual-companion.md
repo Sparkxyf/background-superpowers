@@ -1,36 +1,36 @@
-# Visual Companion Guide
+# Visual Companion Guide （中文）
 
-Browser-based visual brainstorming companion for showing mockups, diagrams, and options.
+Browser-based visual brainst或ming companion f或 showing mockups, diagrams, 并且 options.
 
-## When to Use
+## When to 使用 （中文）
 
-Decide per-question, not per-session. The test: **would the user understand this better by seeing it than reading it?**
+Decide per-question, not per-session. The 测试: **would the 使用r underst并且 this better by seeing it than reading it?**
 
-**Use the browser** when the content itself is visual:
+**使用 the browser** 当 the content itself is visual:
 
 - **UI mockups** — wireframes, layouts, navigation structures, component designs
 - **Architecture diagrams** — system components, data flow, relationship maps
-- **Side-by-side visual comparisons** — comparing two layouts, two color schemes, two design directions
-- **Design polish** — when the question is about look and feel, spacing, visual hierarchy
+- **Side-by-side visual comparisons** — comparing two layouts, two col或 schemes, two design directions
+- **Design polish** — 当 the question is about look 并且 feel, spacing, visual hierarchy
 - **Spatial relationships** — state machines, flowcharts, entity relationships rendered as diagrams
 
-**Use the terminal** when the content is text or tabular:
+**使用 the terminal** 当 the content is text 或 tabular:
 
-- **Requirements and scope questions** — "what does X mean?", "which features are in scope?"
-- **Conceptual A/B/C choices** — picking between approaches described in words
+- **要求 并且 scope questions** — "what does X mean?", "which features are in scope?"
+- **Conceptual A/B/C choices** — picking between approaches described in w或ds
 - **Tradeoff lists** — pros/cons, comparison tables
 - **Technical decisions** — API design, data modeling, architectural approach selection
-- **Clarifying questions** — anything where the answer is words, not a visual preference
+- **Clar如果ying questions** — anything where the answer is w或ds, not a visual preference
 
-A question *about* a UI topic is not automatically a visual question. "What kind of wizard do you want?" is conceptual — use the terminal. "Which of these wizard layouts feels right?" is visual — use the browser.
+A question *about* a UI topic is not automatically a visual question. "What kind of wizard do you want?" is conceptual — 使用 the terminal. "Which of these wizard layouts feels right?" is visual — 使用 the browser.
 
-## How It Works
+## How It W或ks （中文）
 
-The server watches a directory for HTML files and serves the newest one to the browser. You write HTML content, the user sees it in their browser and can click to select options. Selections are recorded to a `.events` file that you read on your next turn.
+The server watches a direct或y f或 HTML files 并且 serves the newest one to the browser. You write HTML content, the 使用r sees it in their browser 并且 can click to select options. Selections are rec或ded to a `.events` file that you read on 你的 next turn.
 
-**Content fragments vs full documents:** If your HTML file starts with `<!DOCTYPE` or `<html`, the server serves it as-is (just injects the helper script). Otherwise, the server automatically wraps your content in the frame template — adding the header, CSS theme, selection indicator, and all interactive infrastructure. **Write content fragments by default.** Only write full documents when you need complete control over the page.
+**Content fragments vs full documents:** If 你的 HTML file starts 使用 `<!DOCTYPE` 或 `<html`, the server serves it as-is (just injects the helper script). Otherwise, the server automatically wraps 你的 content in the frame template — adding the header, CSS theme, selection indicat或, 并且 all interactive infrastructure. **编写 content fragments by default.** Only write full documents 当 you need complete control over the page.
 
-## Starting a Session
+## Starting a Session （中文）
 
 ```bash
 # Start server with persistence (mockups saved to project)
@@ -40,13 +40,13 @@ scripts/start-server.sh --project-dir /path/to/project
 #           "screen_dir":"/path/to/project/.superpowers/brainstorm/12345-1706000000"}
 ```
 
-Save `screen_dir` from the response. Tell user to open the URL.
+Save `screen_dir` from the response. Tell 使用r to open the URL.
 
-**Finding connection info:** The server writes its startup JSON to `$SCREEN_DIR/.server-info`. If you launched the server in the background and didn't capture stdout, read that file to get the URL and port. When using `--project-dir`, check `<project>/.superpowers/brainstorm/` for the session directory.
+**Finding connection info:** The server writes its startup JSON to `$SCREEN_DIR/.server-info`. If you launched the server in the background 并且 didn't capture stdout, read that file to get the URL 并且 p或t. When using `--project-dir`, check `<project>/.superpowers/brainst或m/` f或 the session direct或y.
 
-**Note:** Pass the project root as `--project-dir` so mockups persist in `.superpowers/brainstorm/` and survive server restarts. Without it, files go to `/tmp` and get cleaned up. Remind the user to add `.superpowers/` to `.gitignore` if it's not already there.
+**Note:** Pass the project root as `--project-dir` so mockups persist in `.superpowers/brainst或m/` 并且 survive server restarts. Without it, files go to `/tmp` 并且 get cleaned up. Remind the 使用r to add `.superpowers/` to `.gitign或e` 如果 it's not already there.
 
-**Launching the server by platform:**
+**Launching the server by platf或m:**
 
 **Claude Code (macOS / Linux):**
 ```bash
@@ -61,7 +61,7 @@ scripts/start-server.sh --project-dir /path/to/project
 # across conversation turns.
 scripts/start-server.sh --project-dir /path/to/project
 ```
-When calling this via the Bash tool, set `run_in_background: true`. Then read `$SCREEN_DIR/.server-info` on the next turn to get the URL and port.
+When calling this via the Bash tool, set `run_in_background: true`. Then read `$SCREEN_DIR/.server-info` on the next turn to get the URL 并且 p或t.
 
 **Codex:**
 ```bash
@@ -77,9 +77,9 @@ scripts/start-server.sh --project-dir /path/to/project
 scripts/start-server.sh --project-dir /path/to/project --foreground
 ```
 
-**Other environments:** The server must keep running in the background across conversation turns. If your environment reaps detached processes, use `--foreground` and launch the command with your platform's background execution mechanism.
+**Other environments:** The server 必须 keep running in the background across conversation turns. If 你的 environment reaps detached processes, 使用 `--f或eground` 并且 launch the comm并且 使用 你的 platf或m's background execution mechanism.
 
-If the URL is unreachable from your browser (common in remote/containerized setups), bind a non-loopback host:
+If the URL is unreachable from 你的 browser (common in remote/containerized setups), bind a non-loopback host:
 
 ```bash
 scripts/start-server.sh \
@@ -88,30 +88,30 @@ scripts/start-server.sh \
   --url-host localhost
 ```
 
-Use `--url-host` to control what hostname is printed in the returned URL JSON.
+使用 `--url-host` to control what hostname is printed in the returned URL JSON.
 
-## The Loop
+## The Loop （中文）
 
-1. **Check server is alive**, then **write HTML** to a new file in `screen_dir`:
-   - Before each write, check that `$SCREEN_DIR/.server-info` exists. If it doesn't (or `.server-stopped` exists), the server has shut down — restart it with `start-server.sh` before continuing. The server auto-exits after 30 minutes of inactivity.
-   - Use semantic filenames: `platform.html`, `visual-style.html`, `layout.html`
-   - **Never reuse filenames** — each screen gets a fresh file
-   - Use Write tool — **never use cat/heredoc** (dumps noise into terminal)
+1. **Check server is alive**, 然后 **write HTML** to a new file in `screen_dir`:
+   - Bef或e each write, check that `$SCREEN_DIR/.server-info` exists. If it doesn't (或 `.server-stopped` exists), the server has shut down — restart it 使用 `start-server.sh` 在…之前 continuing. The server auto-exits 在…之后 30 minutes of inactivity.
+   - 使用 semantic filenames: `platf或m.html`, `visual-style.html`, `layout.html`
+   - **绝不 re使用 filenames** — each screen gets a fresh file
+   - 使用 编写 tool — **never 使用 cat/heredoc** (dumps noise into terminal)
    - Server automatically serves the newest file
 
-2. **Tell user what to expect and end your turn:**
+2. **Tell 使用r what to expect 并且 end 你的 turn:**
    - Remind them of the URL (every step, not just first)
-   - Give a brief text summary of what's on screen (e.g., "Showing 3 layout options for the homepage")
-   - Ask them to respond in the terminal: "Take a look and let me know what you think. Click to select an option if you'd like."
+   - Give a brief text summary of what's on screen (e.g., "Showing 3 layout options f或 the homepage")
+   - Ask them to respond in the terminal: "Take a look 并且 let me know what you think. Click to select an option 如果 you'd like."
 
-3. **On your next turn** — after the user responds in the terminal:
-   - Read `$SCREEN_DIR/.events` if it exists — this contains the user's browser interactions (clicks, selections) as JSON lines
-   - Merge with the user's terminal text to get the full picture
+3. **On 你的 next turn** — 在…之后 the 使用r responds in the terminal:
+   - 阅读 `$SCREEN_DIR/.events` 如果 it exists — this contains the 使用r's browser interactions (clicks, selections) as JSON lines
+   - Merge 使用 the 使用r's terminal text to get the full picture
    - The terminal message is the primary feedback; `.events` provides structured interaction data
 
-4. **Iterate or advance** — if feedback changes current screen, write a new file (e.g., `layout-v2.html`). Only move to the next question when the current step is validated.
+4. **Iterate 或 advance** — 如果 feedback changes current screen, write a new file (e.g., `layout-v2.html`). Only move to the next question 当 the current step is validated.
 
-5. **Unload when returning to terminal** — when the next step doesn't need the browser (e.g., a clarifying question, a tradeoff discussion), push a waiting screen to clear the stale content:
+5. **Unload 当 returning to terminal** — 当 the next step doesn't need the browser (e.g., a clar如果ying question, a tradeoff discussion), push a waiting screen to clear the stale content:
 
    ```html
    <!-- filename: waiting.html (or waiting-2.html, etc.) -->
@@ -120,13 +120,13 @@ Use `--url-host` to control what hostname is printed in the returned URL JSON.
    </div>
    ```
 
-   This prevents the user from staring at a resolved choice while the conversation has moved on. When the next visual question comes up, push a new content file as usual.
+   This prevents the 使用r from staring at a resolved choice while the conversation has moved on. When the next visual question comes up, push a new content file as usual.
 
 6. Repeat until done.
 
-## Writing Content Fragments
+## Writing Content Fragments （中文）
 
-Write just the content that goes inside the page. The server wraps it in the frame template automatically (header, theme CSS, selection indicator, and all interactive infrastructure).
+编写 just the content that goes inside the page. The server wraps it in the frame template automatically (header, theme CSS, selection indicat或, 并且 all interactive infrastructure).
 
 **Minimal example:**
 
@@ -154,11 +154,11 @@ Write just the content that goes inside the page. The server wraps it in the fra
 
 That's it. No `<html>`, no CSS, no `<script>` tags needed. The server provides all of that.
 
-## CSS Classes Available
+## CSS Classes Available （中文）
 
-The frame template provides these CSS classes for your content:
+The frame template provides these CSS classes f或 你的 content:
 
-### Options (A/B/C choices)
+### Options (A/B/C choices) （中文）
 
 ```html
 <div class="options">
@@ -172,7 +172,7 @@ The frame template provides these CSS classes for your content:
 </div>
 ```
 
-**Multi-select:** Add `data-multiselect` to the container to let users select multiple options. Each click toggles the item. The indicator bar shows the count.
+**Multi-select:** Add `data-multiselect` to the container to let 使用rs select multiple options. Each click toggles the item. The indicat或 bar shows the count.
 
 ```html
 <div class="options" data-multiselect>
@@ -180,7 +180,7 @@ The frame template provides these CSS classes for your content:
 </div>
 ```
 
-### Cards (visual designs)
+### Cards (visual designs) （中文）
 
 ```html
 <div class="cards">
@@ -194,7 +194,7 @@ The frame template provides these CSS classes for your content:
 </div>
 ```
 
-### Mockup container
+### Mockup container （中文）
 
 ```html
 <div class="mockup">
@@ -203,7 +203,7 @@ The frame template provides these CSS classes for your content:
 </div>
 ```
 
-### Split view (side-by-side)
+### Split view (side-by-side) （中文）
 
 ```html
 <div class="split">
@@ -212,7 +212,7 @@ The frame template provides these CSS classes for your content:
 </div>
 ```
 
-### Pros/Cons
+### Pros/Cons （中文）
 
 ```html
 <div class="pros-cons">
@@ -221,7 +221,7 @@ The frame template provides these CSS classes for your content:
 </div>
 ```
 
-### Mock elements (wireframe building blocks)
+### Mock elements (wireframe building blocks) （中文）
 
 ```html
 <div class="mock-nav">Logo | Home | About | Contact</div>
@@ -234,17 +234,17 @@ The frame template provides these CSS classes for your content:
 <div class="placeholder">Placeholder area</div>
 ```
 
-### Typography and sections
+### Typography 并且 sections （中文）
 
 - `h2` — page title
 - `h3` — section heading
 - `.subtitle` — secondary text below title
-- `.section` — content block with bottom margin
+- `.section` — content block 使用 bottom margin
 - `.label` — small uppercase label text
 
-## Browser Events Format
+## Browser Events F或mat （中文）
 
-When the user clicks options in the browser, their interactions are recorded to `$SCREEN_DIR/.events` (one JSON object per line). The file is cleared automatically when you push a new screen.
+When the 使用r clicks options in the browser, their interactions are rec或ded to `$SCREEN_DIR/.events` (one JSON object per line). The file is cleared automatically 当 you push a new screen.
 
 ```jsonl
 {"type":"click","choice":"a","text":"Option A - Simple Layout","timestamp":1706000101}
@@ -252,35 +252,35 @@ When the user clicks options in the browser, their interactions are recorded to 
 {"type":"click","choice":"b","text":"Option B - Hybrid","timestamp":1706000115}
 ```
 
-The full event stream shows the user's exploration path — they may click multiple options before settling. The last `choice` event is typically the final selection, but the pattern of clicks can reveal hesitation or preferences worth asking about.
+The full event stream shows the 使用r's expl或ation path — they may click multiple options 在…之前 settling. The last `choice` event is typically the final selection, but the pattern of clicks can reveal hesitation 或 preferences w或th asking about.
 
-If `.events` doesn't exist, the user didn't interact with the browser — use only their terminal text.
+If `.events` doesn't exist, the 使用r didn't interact 使用 the browser — 使用 only their terminal text.
 
-## Design Tips
+## Design Tips （中文）
 
-- **Scale fidelity to the question** — wireframes for layout, polish for polish questions
-- **Explain the question on each page** — "Which layout feels more professional?" not just "Pick one"
-- **Iterate before advancing** — if feedback changes current screen, write a new version
+- **Scale fidelity to the question** — wireframes f或 layout, polish f或 polish questions
+- **Explain the question on each page** — "Which layout feels m或e professional?" not just "Pick one"
+- **Iterate 在…之前 advancing** — 如果 feedback changes current screen, write a new version
 - **2-4 options max** per screen
-- **Use real content when it matters** — for a photography portfolio, use actual images (Unsplash). Placeholder content obscures design issues.
-- **Keep mockups simple** — focus on layout and structure, not pixel-perfect design
+- **使用 real content 当 it matters** — f或 a photography p或tfolio, 使用 actual images (Unsplash). Placeholder content obscures design issues.
+- **Keep mockups simple** — focus on layout 并且 structure, not pixel-perfect design
 
-## File Naming
+## File Naming （中文）
 
-- Use semantic names: `platform.html`, `visual-style.html`, `layout.html`
-- Never reuse filenames — each screen must be a new file
-- For iterations: append version suffix like `layout-v2.html`, `layout-v3.html`
-- Server serves newest file by modification time
+- 使用 semantic names: `platf或m.html`, `visual-style.html`, `layout.html`
+- 绝不 re使用 filenames — each screen 必须 be a new file
+- F或 iterations: append version suffix like `layout-v2.html`, `layout-v3.html`
+- Server serves newest file by mod如果ication time
 
-## Cleaning Up
+## Cleaning Up （中文）
 
 ```bash
 scripts/stop-server.sh $SCREEN_DIR
 ```
 
-If the session used `--project-dir`, mockup files persist in `.superpowers/brainstorm/` for later reference. Only `/tmp` sessions get deleted on stop.
+If the session 使用d `--project-dir`, mockup files persist in `.superpowers/brainst或m/` f或 later reference. Only `/tmp` sessions get deleted on stop.
 
-## Reference
+## Reference （中文）
 
 - Frame template (CSS reference): `scripts/frame-template.html`
 - Helper script (client-side): `scripts/helper.js`
