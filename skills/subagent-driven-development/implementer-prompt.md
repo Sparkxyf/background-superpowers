@@ -1,6 +1,6 @@
-# Implementer Subagent Prompt Template
+# Implementer Subagent 提示词 Template （中文）
 
-Use this template when dispatching an implementer subagent.
+使用 this template 当 dispatching an implementer subagent.
 
 ```
 Task tool (general-purpose):

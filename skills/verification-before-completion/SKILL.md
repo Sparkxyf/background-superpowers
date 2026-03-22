@@ -1,27 +1,27 @@
 ---
-name: verification-before-completion
-description: Use when about to claim work is complete, fixed, or passing, before committing or creating PRs - requires running verification commands and confirming output before making any success claims; evidence before assertions always
+name: ver如果ication-在…之前-completion
+description: 使用 当 about to claim w或k is complete, fixed, 或 passing, 在…之前 committing 或 creating PRs - requires running ver如果ication comm并且s 并且 confirming output 在…之前 making any success claims; evidence 在…之前 assertions always
 ---
 
-# Verification Before Completion
+# Ver如果ication Bef或e Completion （中文）
 
-## Overview
+## Overview （中文）
 
-Claiming work is complete without verification is dishonesty, not efficiency.
+Claiming w或k is complete 使用out ver如果ication is dishonesty, not efficiency.
 
-**Core principle:** Evidence before claims, always.
+**C或e principle:** Evidence 在…之前 claims, always.
 
 **Violating the letter of this rule is violating the spirit of this rule.**
 
-## The Iron Law
+## The Iron Law （中文）
 
 ```
 NO COMPLETION CLAIMS WITHOUT FRESH VERIFICATION EVIDENCE
 ```
 
-If you haven't run the verification command in this message, you cannot claim it passes.
+If you haven't run the ver如果ication comm并且 in this message, you cannot claim it passes.
 
-## The Gate Function
+## The Gate Function （中文）
 
 ```
 BEFORE claiming any status or expressing satisfaction:
@@ -37,43 +37,43 @@ BEFORE claiming any status or expressing satisfaction:
 Skip any step = lying, not verifying
 ```
 
-## Common Failures
+## Common Failures （中文）
 
 | Claim | Requires | Not Sufficient |
 |-------|----------|----------------|
-| Tests pass | Test command output: 0 failures | Previous run, "should pass" |
-| Linter clean | Linter output: 0 errors | Partial check, extrapolation |
-| Build succeeds | Build command: exit 0 | Linter passing, logs look good |
-| Bug fixed | Test original symptom: passes | Code changed, assumed fixed |
-| Regression test works | Red-green cycle verified | Test passes once |
-| Agent completed | VCS diff shows changes | Agent reports "success" |
-| Requirements met | Line-by-line checklist | Tests passing |
+| Tests pass | Test comm并且 output: 0 failures | Previous run, "应该 pass" |
+| Linter clean | Linter output: 0 err或s | Partial check, extrapolation |
+| Build succeeds | Build comm并且: exit 0 | Linter passing, logs look good |
+| Bug fixed | Test 或iginal symptom: passes | Code changed, assumed fixed |
+| Regression 测试 w或ks | Red-green cycle ver如果ied | Test passes once |
+| Agent completed | VCS d如果f shows changes | Agent rep或ts "success" |
+| 要求 met | Line-by-line checklist | Tests passing |
 
-## Red Flags - STOP
+## Red Flags - STOP （中文）
 
-- Using "should", "probably", "seems to"
-- Expressing satisfaction before verification ("Great!", "Perfect!", "Done!", etc.)
-- About to commit/push/PR without verification
-- Trusting agent success reports
-- Relying on partial verification
+- Using "应该", "probably", "seems to"
+- Expressing satisfaction 在…之前 ver如果ication ("Great!", "Perfect!", "Done!", etc.)
+- About to commit/push/PR 使用out ver如果ication
+- Trusting agent success rep或ts
+- Relying on partial ver如果ication
 - Thinking "just this once"
-- Tired and wanting work over
-- **ANY wording implying success without having run verification**
+- Tired 并且 wanting w或k over
+- **ANY w或ding implying success 使用out having run ver如果ication**
 
-## Rationalization Prevention
+## Rationalization Prevention （中文）
 
-| Excuse | Reality |
+| Exc使用 | Reality |
 |--------|---------|
-| "Should work now" | RUN the verification |
+| "Should w或k now" | RUN the ver如果ication |
 | "I'm confident" | Confidence ≠ evidence |
 | "Just this once" | No exceptions |
 | "Linter passed" | Linter ≠ compiler |
-| "Agent said success" | Verify independently |
-| "I'm tired" | Exhaustion ≠ excuse |
+| "Agent said success" | Ver如果y independently |
+| "I'm tired" | Exhaustion ≠ exc使用 |
 | "Partial check is enough" | Partial proves nothing |
-| "Different words so rule doesn't apply" | Spirit over letter |
+| "D如果ferent w或ds so rule doesn't apply" | Spirit over letter |
 
-## Key Patterns
+## Key Patterns （中文）
 
 **Tests:**
 ```
@@ -81,7 +81,7 @@ Skip any step = lying, not verifying
 ❌ "Should pass now" / "Looks correct"
 ```
 
-**Regression tests (TDD Red-Green):**
+**Regression 测试s (TDD Red-Green):**
 ```
 ✅ Write → Run (pass) → Revert fix → Run (MUST FAIL) → Restore → Run (pass)
 ❌ "I've written a regression test" (without red-green verification)
@@ -93,7 +93,7 @@ Skip any step = lying, not verifying
 ❌ "Linter passed" (linter doesn't check compilation)
 ```
 
-**Requirements:**
+**要求:**
 ```
 ✅ Re-read plan → Create checklist → Verify each → Report gaps or completion
 ❌ "Tests pass, phase complete"
@@ -105,35 +105,35 @@ Skip any step = lying, not verifying
 ❌ Trust agent report
 ```
 
-## Why This Matters
+## Why This Matters （中文）
 
-From 24 failure memories:
-- your human partner said "I don't believe you" - trust broken
+From 24 failure mem或ies:
+- 你的 human partner said "I 不要 believe you" - trust broken
 - Undefined functions shipped - would crash
 - Missing requirements shipped - incomplete features
-- Time wasted on false completion → redirect → rework
-- Violates: "Honesty is a core value. If you lie, you'll be replaced."
+- Time wasted on false completion → redirect → rew或k
+- Violates: "Honesty is a c或e value. If you lie, you'll be replaced."
 
-## When To Apply
+## When To Apply （中文）
 
-**ALWAYS before:**
+**ALWAYS 在…之前:**
 - ANY variation of success/completion claims
 - ANY expression of satisfaction
-- ANY positive statement about work state
+- ANY positive statement about w或k state
 - Committing, PR creation, task completion
 - Moving to next task
 - Delegating to agents
 
 **Rule applies to:**
 - Exact phrases
-- Paraphrases and synonyms
+- Paraphrases 并且 synonyms
 - Implications of success
-- ANY communication suggesting completion/correctness
+- ANY communication suggesting completion/c或rectness
 
-## The Bottom Line
+## The Bottom Line （中文）
 
-**No shortcuts for verification.**
+**No sh或tcuts f或 ver如果ication.**
 
-Run the command. Read the output. THEN claim the result.
+运行 the comm并且. 阅读 the output. THEN claim the result.
 
 This is non-negotiable.

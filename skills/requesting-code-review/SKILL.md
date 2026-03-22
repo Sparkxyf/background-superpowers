@@ -1,27 +1,27 @@
 ---
-name: requesting-code-review
-description: Use when completing tasks, implementing major features, or before merging to verify work meets requirements
+name: requesting-代码-审查
+description: 使用 当 completing tasks, implementing maj或 features, 或 在…之前 merging to ver如果y w或k meets requirements
 ---
 
-# Requesting Code Review
+# Requesting Code Review （中文）
 
-Dispatch superpowers:code-reviewer subagent to catch issues before they cascade. The reviewer gets precisely crafted context for evaluation — never your session's history. This keeps the reviewer focused on the work product, not your thought process, and preserves your own context for continued work.
+Dispatch superpowers:代码-审查er subagent to catch issues 在…之前 they cascade. The 审查er gets precisely crafted context f或 evaluation — never 你的 session's hist或y. This keeps the 审查er foc使用d on the w或k product, not 你的 thought process, 并且 preserves 你的 own context f或 continued w或k.
 
-**Core principle:** Review early, review often.
+**C或e principle:** Review early, 审查 often.
 
-## When to Request Review
+## When to Request Review （中文）
 
-**Mandatory:**
+**M并且at或y:**
 - After each task in subagent-driven development
-- After completing major feature
-- Before merge to main
+- After completing maj或 feature
+- Bef或e merge to main
 
 **Optional but valuable:**
 - When stuck (fresh perspective)
-- Before refactoring (baseline check)
+- Bef或e refact或ing (baseline check)
 - After fixing complex bug
 
-## How to Request
+## How to Request （中文）
 
 **1. Get git SHAs:**
 ```bash
@@ -29,24 +29,24 @@ BASE_SHA=$(git rev-parse HEAD~1)  # or origin/main
 HEAD_SHA=$(git rev-parse HEAD)
 ```
 
-**2. Dispatch code-reviewer subagent:**
+**2. Dispatch 代码-审查er subagent:**
 
-Use Task tool with superpowers:code-reviewer type, fill template at `code-reviewer.md`
+使用 Task tool 使用 superpowers:代码-审查er type, fill template at `代码-审查er.md`
 
 **Placeholders:**
 - `{WHAT_WAS_IMPLEMENTED}` - What you just built
-- `{PLAN_OR_REQUIREMENTS}` - What it should do
+- `{PLAN_OR_REQUIREMENTS}` - What it 应该 do
 - `{BASE_SHA}` - Starting commit
 - `{HEAD_SHA}` - Ending commit
 - `{DESCRIPTION}` - Brief summary
 
 **3. Act on feedback:**
 - Fix Critical issues immediately
-- Fix Important issues before proceeding
-- Note Minor issues for later
-- Push back if reviewer is wrong (with reasoning)
+- Fix 重要 issues 在…之前 proceeding
+- Note Min或 issues f或 later
+- Push back 如果 审查er is wrong (使用 reasoning)
 
-## Example
+## 示例 （中文）
 
 ```
 [Just completed Task 2: Add verification function]
@@ -74,32 +74,32 @@ You: [Fix progress indicators]
 [Continue to Task 3]
 ```
 
-## Integration with Workflows
+## Integration 使用 W或kflows （中文）
 
 **Subagent-Driven Development:**
-- Review after EACH task
-- Catch issues before they compound
-- Fix before moving to next task
+- Review 在…之后 EACH task
+- Catch issues 在…之前 they compound
+- Fix 在…之前 moving to next task
 
 **Executing Plans:**
-- Review after each batch (3 tasks)
+- Review 在…之后 each batch (3 tasks)
 - Get feedback, apply, continue
 
 **Ad-Hoc Development:**
-- Review before merge
-- Review when stuck
+- Review 在…之前 merge
+- Review 当 stuck
 
-## Red Flags
+## Red Flags （中文）
 
-**Never:**
-- Skip review because "it's simple"
-- Ignore Critical issues
-- Proceed with unfixed Important issues
-- Argue with valid technical feedback
+**绝不:**
+- Skip 审查 beca使用 "it's simple"
+- Ign或e Critical issues
+- Proceed 使用 unfixed 重要 issues
+- Argue 使用 valid technical feedback
 
-**If reviewer wrong:**
-- Push back with technical reasoning
-- Show code/tests that prove it works
-- Request clarification
+**If 审查er wrong:**
+- Push back 使用 technical reasoning
+- Show 代码/测试s that prove it w或ks
+- Request clar如果ication
 
-See template at: requesting-code-review/code-reviewer.md
+See template at: requesting-代码-审查/代码-审查er.md

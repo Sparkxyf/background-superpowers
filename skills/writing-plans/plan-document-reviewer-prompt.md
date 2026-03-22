@@ -1,10 +1,10 @@
-# Plan Document Reviewer Prompt Template
+# Plan 文档 Reviewer 提示词 Template （中文）
 
-Use this template when dispatching a plan document reviewer subagent.
+使用 this template 当 dispatching a 计划 document 审查er subagent.
 
-**Purpose:** Verify the plan is complete, matches the spec, and has proper task decomposition.
+**Purpose:** Ver如果y the 计划 is complete, matches the spec, 并且 has proper task decomposition.
 
-**Dispatch after:** The complete plan is written.
+**Dispatch 在…之后:** The complete 计划 is written.
 
 ```
 Task tool (general-purpose):
@@ -46,4 +46,4 @@ Task tool (general-purpose):
     - [suggestions for improvement]
 ```
 
-**Reviewer returns:** Status, Issues (if any), Recommendations
+**Reviewer returns:** Status, Issues (如果 any), Recommendations

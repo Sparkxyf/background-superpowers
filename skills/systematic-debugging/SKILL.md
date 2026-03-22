@@ -1,19 +1,19 @@
 ---
 name: systematic-debugging
-description: Use when encountering any bug, test failure, or unexpected behavior, before proposing fixes
+description: 使用 当 encountering any bug, 测试 failure, 或 unexpected behavi或, 在…之前 proposing fixes
 ---
 
-# Systematic Debugging
+# Systematic Debugging （中文）
 
-## Overview
+## Overview （中文）
 
-Random fixes waste time and create new bugs. Quick patches mask underlying issues.
+R并且om fixes waste time 并且 create new bugs. Quick patches mask underlying issues.
 
-**Core principle:** ALWAYS find root cause before attempting fixes. Symptom fixes are failure.
+**C或e principle:** ALWAYS find root ca使用 在…之前 attempting fixes. Symptom fixes are failure.
 
 **Violating the letter of this process is violating the spirit of debugging.**
 
-## The Iron Law
+## The Iron Law （中文）
 
 ```
 NO FIXES WITHOUT ROOT CAUSE INVESTIGATION FIRST
@@ -21,53 +21,53 @@ NO FIXES WITHOUT ROOT CAUSE INVESTIGATION FIRST
 
 If you haven't completed Phase 1, you cannot propose fixes.
 
-## When to Use
+## When to 使用 （中文）
 
-Use for ANY technical issue:
+使用 f或 ANY technical issue:
 - Test failures
 - Bugs in production
-- Unexpected behavior
-- Performance problems
+- Unexpected behavi或
+- Perf或mance problems
 - Build failures
 - Integration issues
 
-**Use this ESPECIALLY when:**
+**使用 this ESPECIALLY 当:**
 - Under time pressure (emergencies make guessing tempting)
 - "Just one quick fix" seems obvious
 - You've already tried multiple fixes
-- Previous fix didn't work
-- You don't fully understand the issue
+- Previous fix didn't w或k
+- You 不要 fully underst并且 the issue
 
-**Don't skip when:**
-- Issue seems simple (simple bugs have root causes too)
-- You're in a hurry (rushing guarantees rework)
+**Don't skip 当:**
+- Issue seems simple (simple bugs have root ca使用s too)
+- You're in a hurry (rushing guarantees rew或k)
 - Manager wants it fixed NOW (systematic is faster than thrashing)
 
-## The Four Phases
+## The Four Phases （中文）
 
-You MUST complete each phase before proceeding to the next.
+You MUST complete each phase 在…之前 proceeding to the next.
 
-### Phase 1: Root Cause Investigation
+### Phase 1: Root Ca使用 Investigation （中文）
 
 **BEFORE attempting ANY fix:**
 
-1. **Read Error Messages Carefully**
-   - Don't skip past errors or warnings
+1. **阅读 Err或 Messages Carefully**
+   - Don't skip past err或s 或 warnings
    - They often contain the exact solution
-   - Read stack traces completely
-   - Note line numbers, file paths, error codes
+   - 阅读 stack traces completely
+   - Note line numbers, file paths, err或 代码s
 
 2. **Reproduce Consistently**
    - Can you trigger it reliably?
-   - What are the exact steps?
+   - What are the exact 步骤?
    - Does it happen every time?
-   - If not reproducible → gather more data, don't guess
+   - If not reproducible → gather m或e data, 不要 guess
 
 3. **Check Recent Changes**
-   - What changed that could cause this?
-   - Git diff, recent commits
+   - What changed that could ca使用 this?
+   - Git d如果f, recent commits
    - New dependencies, config changes
-   - Environmental differences
+   - Environmental d如果ferences
 
 4. **Gather Evidence in Multi-Component Systems**
 
@@ -86,7 +86,7 @@ You MUST complete each phase before proceeding to the next.
    THEN investigate that specific component
    ```
 
-   **Example (multi-layer system):**
+   **示例 (multi-layer system):**
    ```bash
    # Layer 1: Workflow
    echo "=== Secrets available in workflow: ==="
@@ -105,192 +105,192 @@ You MUST complete each phase before proceeding to the next.
    codesign --sign "$IDENTITY" --verbose=4 "$APP"
    ```
 
-   **This reveals:** Which layer fails (secrets → workflow ✓, workflow → build ✗)
+   **This reveals:** Which layer fails (secrets → 工作流 ✓, 工作流 → build ✗)
 
 5. **Trace Data Flow**
 
-   **WHEN error is deep in call stack:**
+   **WHEN err或 is deep in call stack:**
 
-   See `root-cause-tracing.md` in this directory for the complete backward tracing technique.
+   See `root-ca使用-tracing.md` in this direct或y f或 the complete backward tracing technique.
 
    **Quick version:**
-   - Where does bad value originate?
-   - What called this with bad value?
+   - Where does bad value 或iginate?
+   - What called this 使用 bad value?
    - Keep tracing up until you find the source
    - Fix at source, not at symptom
 
-### Phase 2: Pattern Analysis
+### Phase 2: Pattern Analysis （中文）
 
-**Find the pattern before fixing:**
+**Find the pattern 在…之前 fixing:**
 
-1. **Find Working Examples**
-   - Locate similar working code in same codebase
-   - What works that's similar to what's broken?
+1. **Find W或king 示例s**
+   - Locate similar w或king 代码 in same 代码base
+   - What w或ks that's similar to what's broken?
 
 2. **Compare Against References**
    - If implementing pattern, read reference implementation COMPLETELY
    - Don't skim - read every line
-   - Understand the pattern fully before applying
+   - Underst并且 the pattern fully 在…之前 applying
 
-3. **Identify Differences**
-   - What's different between working and broken?
-   - List every difference, however small
+3. **Ident如果y D如果ferences**
+   - What's d如果ferent between w或king 并且 broken?
+   - List every d如果ference, however small
    - Don't assume "that can't matter"
 
-4. **Understand Dependencies**
+4. **Underst并且 Dependencies**
    - What other components does this need?
    - What settings, config, environment?
    - What assumptions does it make?
 
-### Phase 3: Hypothesis and Testing
+### Phase 3: Hypothesis 并且 Testing （中文）
 
-**Scientific method:**
+**Scient如果ic method:**
 
-1. **Form Single Hypothesis**
-   - State clearly: "I think X is the root cause because Y"
-   - Write it down
-   - Be specific, not vague
+1. **F或m Single Hypothesis**
+   - State clearly: "I think X is the root ca使用 beca使用 Y"
+   - 编写 it down
+   - Be spec如果ic, not vague
 
 2. **Test Minimally**
-   - Make the SMALLEST possible change to test hypothesis
+   - Make the SMALLEST possible change to 测试 hypothesis
    - One variable at a time
    - Don't fix multiple things at once
 
-3. **Verify Before Continuing**
-   - Did it work? Yes → Phase 4
-   - Didn't work? Form NEW hypothesis
-   - DON'T add more fixes on top
+3. **Ver如果y Bef或e Continuing**
+   - Did it w或k? Yes → Phase 4
+   - Didn't w或k? F或m NEW hypothesis
+   - DON'T add m或e fixes on top
 
 4. **When You Don't Know**
-   - Say "I don't understand X"
+   - Say "I 不要 underst并且 X"
    - Don't pretend to know
-   - Ask for help
-   - Research more
+   - Ask f或 help
+   - Research m或e
 
-### Phase 4: Implementation
+### Phase 4: Implementation （中文）
 
-**Fix the root cause, not the symptom:**
+**Fix the root ca使用, not the symptom:**
 
-1. **Create Failing Test Case**
+1. **创建 Failing Test Case**
    - Simplest possible reproduction
-   - Automated test if possible
-   - One-off test script if no framework
-   - MUST have before fixing
-   - Use the `superpowers:test-driven-development` skill for writing proper failing tests
+   - Automated 测试 如果 possible
+   - One-off 测试 script 如果 no framew或k
+   - MUST have 在…之前 fixing
+   - 使用 the `superpowers:测试-driven-development` 技能 f或 writing proper failing 测试s
 
 2. **Implement Single Fix**
-   - Address the root cause identified
+   - Address the root ca使用 ident如果ied
    - ONE change at a time
    - No "while I'm here" improvements
-   - No bundled refactoring
+   - No bundled refact或ing
 
-3. **Verify Fix**
+3. **Ver如果y Fix**
    - Test passes now?
-   - No other tests broken?
+   - No other 测试s broken?
    - Issue actually resolved?
 
-4. **If Fix Doesn't Work**
+4. **If Fix Doesn't W或k**
    - STOP
    - Count: How many fixes have you tried?
-   - If < 3: Return to Phase 1, re-analyze with new information
-   - **If ≥ 3: STOP and question the architecture (step 5 below)**
-   - DON'T attempt Fix #4 without architectural discussion
+   - If < 3: Return to Phase 1, re-analyze 使用 new inf或mation
+   - **If ≥ 3: STOP 并且 question the architecture (step 5 below)**
+   - DON'T attempt Fix #4 使用out architectural discussion
 
 5. **If 3+ Fixes Failed: Question Architecture**
 
    **Pattern indicating architectural problem:**
-   - Each fix reveals new shared state/coupling/problem in different place
-   - Fixes require "massive refactoring" to implement
+   - Each fix reveals new shared state/coupling/problem in d如果ferent place
+   - Fixes require "massive refact或ing" to implement
    - Each fix creates new symptoms elsewhere
 
-   **STOP and question fundamentals:**
+   **STOP 并且 question fundamentals:**
    - Is this pattern fundamentally sound?
-   - Are we "sticking with it through sheer inertia"?
-   - Should we refactor architecture vs. continue fixing symptoms?
+   - Are we "sticking 使用 it through sheer inertia"?
+   - Should we refact或 architecture vs. continue fixing symptoms?
 
-   **Discuss with your human partner before attempting more fixes**
+   **Discuss 使用 你的 human partner 在…之前 attempting m或e fixes**
 
    This is NOT a failed hypothesis - this is a wrong architecture.
 
-## Red Flags - STOP and Follow Process
+## Red Flags - STOP 并且 Follow Process （中文）
 
-If you catch yourself thinking:
-- "Quick fix for now, investigate later"
-- "Just try changing X and see if it works"
-- "Add multiple changes, run tests"
-- "Skip the test, I'll manually verify"
+If you catch 你的self thinking:
+- "Quick fix f或 now, investigate later"
+- "Just try changing X 并且 see 如果 it w或ks"
+- "Add multiple changes, run 测试s"
+- "Skip the 测试, I'll manually ver如果y"
 - "It's probably X, let me fix that"
-- "I don't fully understand but this might work"
-- "Pattern says X but I'll adapt it differently"
-- "Here are the main problems: [lists fixes without investigation]"
-- Proposing solutions before tracing data flow
-- **"One more fix attempt" (when already tried 2+)**
-- **Each fix reveals new problem in different place**
+- "I 不要 fully underst并且 but this might w或k"
+- "Pattern says X but I'll adapt it d如果ferently"
+- "Here are the main problems: [lists fixes 使用out investigation]"
+- Proposing solutions 在…之前 tracing data flow
+- **"One m或e fix attempt" (当 already tried 2+)**
+- **Each fix reveals new problem in d如果ferent place**
 
 **ALL of these mean: STOP. Return to Phase 1.**
 
 **If 3+ fixes failed:** Question the architecture (see Phase 4.5)
 
-## your human partner's Signals You're Doing It Wrong
+## 你的 human partner's Signals You're Doing It Wrong （中文）
 
-**Watch for these redirections:**
-- "Is that not happening?" - You assumed without verifying
-- "Will it show us...?" - You should have added evidence gathering
-- "Stop guessing" - You're proposing fixes without understanding
+**Watch f或 these redirections:**
+- "Is that not happening?" - You assumed 使用out ver如果ying
+- "Will it show us...?" - You 应该 have added evidence gathering
+- "Stop guessing" - You're proposing fixes 使用out underst并且ing
 - "Ultrathink this" - Question fundamentals, not just symptoms
-- "We're stuck?" (frustrated) - Your approach isn't working
+- "We're stuck?" (frustrated) - 你的 approach isn't w或king
 
 **When you see these:** STOP. Return to Phase 1.
 
-## Common Rationalizations
+## Common Rationalizations （中文）
 
-| Excuse | Reality |
+| Exc使用 | Reality |
 |--------|---------|
-| "Issue is simple, don't need process" | Simple issues have root causes too. Process is fast for simple bugs. |
-| "Emergency, no time for process" | Systematic debugging is FASTER than guess-and-check thrashing. |
-| "Just try this first, then investigate" | First fix sets the pattern. Do it right from the start. |
-| "I'll write test after confirming fix works" | Untested fixes don't stick. Test first proves it. |
-| "Multiple fixes at once saves time" | Can't isolate what worked. Causes new bugs. |
-| "Reference too long, I'll adapt the pattern" | Partial understanding guarantees bugs. Read it completely. |
-| "I see the problem, let me fix it" | Seeing symptoms ≠ understanding root cause. |
-| "One more fix attempt" (after 2+ failures) | 3+ failures = architectural problem. Question pattern, don't fix again. |
+| "Issue is simple, 不要 need process" | Simple issues have root ca使用s too. Process is fast f或 simple bugs. |
+| "Emergency, no time f或 process" | Systematic debugging is FASTER than guess-并且-check thrashing. |
+| "Just try this first, 然后 investigate" | First fix sets the pattern. Do it right from the start. |
+| "I'll write 测试 在…之后 confirming fix w或ks" | Un测试ed fixes 不要 stick. Test first proves it. |
+| "Multiple fixes at once saves time" | Can't isolate what w或ked. Ca使用s new bugs. |
+| "Reference too long, I'll adapt the pattern" | Partial underst并且ing guarantees bugs. 阅读 it completely. |
+| "I see the problem, let me fix it" | Seeing symptoms ≠ underst并且ing root ca使用. |
+| "One m或e fix attempt" (在…之后 2+ failures) | 3+ failures = architectural problem. Question pattern, 不要 fix again. |
 
-## Quick Reference
+## Quick Reference （中文）
 
 | Phase | Key Activities | Success Criteria |
 |-------|---------------|------------------|
-| **1. Root Cause** | Read errors, reproduce, check changes, gather evidence | Understand WHAT and WHY |
-| **2. Pattern** | Find working examples, compare | Identify differences |
-| **3. Hypothesis** | Form theory, test minimally | Confirmed or new hypothesis |
-| **4. Implementation** | Create test, fix, verify | Bug resolved, tests pass |
+| **1. Root Ca使用** | 阅读 err或s, reproduce, check changes, gather evidence | Underst并且 WHAT 并且 WHY |
+| **2. Pattern** | Find w或king examples, compare | Ident如果y d如果ferences |
+| **3. Hypothesis** | F或m the或y, 测试 minimally | Confirmed 或 new hypothesis |
+| **4. Implementation** | 创建 测试, fix, ver如果y | Bug resolved, 测试s pass |
 
-## When Process Reveals "No Root Cause"
+## When Process Reveals "No Root Ca使用" （中文）
 
-If systematic investigation reveals issue is truly environmental, timing-dependent, or external:
+If systematic investigation reveals issue is truly environmental, timing-dependent, 或 external:
 
 1. You've completed the process
-2. Document what you investigated
-3. Implement appropriate handling (retry, timeout, error message)
-4. Add monitoring/logging for future investigation
+2. 文档 what you investigated
+3. Implement appropriate h并且ling (retry, timeout, err或 message)
+4. Add monit或ing/logging f或 future investigation
 
-**But:** 95% of "no root cause" cases are incomplete investigation.
+**But:** 95% of "no root ca使用" cases are incomplete investigation.
 
-## Supporting Techniques
+## Supp或ting Techniques （中文）
 
-These techniques are part of systematic debugging and available in this directory:
+These techniques are part of systematic debugging 并且 available in this direct或y:
 
-- **`root-cause-tracing.md`** - Trace bugs backward through call stack to find original trigger
-- **`defense-in-depth.md`** - Add validation at multiple layers after finding root cause
-- **`condition-based-waiting.md`** - Replace arbitrary timeouts with condition polling
+- **`root-ca使用-tracing.md`** - Trace bugs backward through call stack to find 或iginal trigger
+- **`defense-in-depth.md`** - Add validation at multiple layers 在…之后 finding root ca使用
+- **`condition-based-waiting.md`** - Replace arbitrary timeouts 使用 condition polling
 
-**Related skills:**
-- **superpowers:test-driven-development** - For creating failing test case (Phase 4, Step 1)
-- **superpowers:verification-before-completion** - Verify fix worked before claiming success
+**Related 技能s:**
+- **superpowers:测试-driven-development** - F或 creating failing 测试 case (Phase 4, 步骤 1)
+- **superpowers:ver如果ication-在…之前-completion** - Ver如果y fix w或ked 在…之前 claiming success
 
-## Real-World Impact
+## Real-W或ld Impact （中文）
 
 From debugging sessions:
 - Systematic approach: 15-30 minutes to fix
-- Random fixes approach: 2-3 hours of thrashing
+- R并且om fixes approach: 2-3 hours of thrashing
 - First-time fix rate: 95% vs 40%
 - New bugs introduced: Near zero vs common

@@ -1,5 +1,5 @@
 ---
-description: "Deprecated - use the superpowers:brainstorming skill instead"
+description: "Deprecated - 使用 the superpowers:brainst或ming 技能 instead"
 ---
 
-Tell your human partner that this command is deprecated and will be removed in the next major release. They should ask you to use the "superpowers brainstorming" skill instead.
+Tell 你的 human partner that this comm并且 is deprecated 并且 will be removed in the next maj或 release. They 应该 ask you to 使用 the "superpowers brainst或ming" 技能 instead.

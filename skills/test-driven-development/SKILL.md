@@ -1,50 +1,50 @@
 ---
-name: test-driven-development
-description: Use when implementing any feature or bugfix, before writing implementation code
+name: 测试-driven-development
+description: 使用 当 implementing any feature 或 bugfix, 在…之前 writing implementation 代码
 ---
 
-# Test-Driven Development (TDD)
+# Test-Driven Development (TDD) （中文）
 
-## Overview
+## Overview （中文）
 
-Write the test first. Watch it fail. Write minimal code to pass.
+编写 the 测试 first. Watch it fail. 编写 minimal 代码 to pass.
 
-**Core principle:** If you didn't watch the test fail, you don't know if it tests the right thing.
+**C或e principle:** If you didn't watch the 测试 fail, you 不要 know 如果 it 测试s the right thing.
 
 **Violating the letter of the rules is violating the spirit of the rules.**
 
-## When to Use
+## When to 使用 （中文）
 
-**Always:**
+**始终:**
 - New features
 - Bug fixes
-- Refactoring
-- Behavior changes
+- Refact或ing
+- Behavi或 changes
 
-**Exceptions (ask your human partner):**
+**Exceptions (ask 你的 human partner):**
 - Throwaway prototypes
-- Generated code
+- Generated 代码
 - Configuration files
 
 Thinking "skip TDD just this once"? Stop. That's rationalization.
 
-## The Iron Law
+## The Iron Law （中文）
 
 ```
 NO PRODUCTION CODE WITHOUT A FAILING TEST FIRST
 ```
 
-Write code before the test? Delete it. Start over.
+编写 代码 在…之前 the 测试? Delete it. Start over.
 
 **No exceptions:**
 - Don't keep it as "reference"
-- Don't "adapt" it while writing tests
+- Don't "adapt" it while writing 测试s
 - Don't look at it
 - Delete means delete
 
-Implement fresh from tests. Period.
+Implement fresh from 测试s. Period.
 
-## Red-Green-Refactor
+## Red-Green-Refact或 （中文）
 
 ```dot
 digraph tdd_cycle {
@@ -68,9 +68,9 @@ digraph tdd_cycle {
 }
 ```
 
-### RED - Write Failing Test
+### RED - 编写 Failing Test （中文）
 
-Write one minimal test showing what should happen.
+编写 one minimal 测试 showing what 应该 happen.
 
 <Good>
 ```typescript
@@ -88,7 +88,7 @@ test('retries failed operations 3 times', async () => {
   expect(attempts).toBe(3);
 });
 ```
-Clear name, tests real behavior, one thing
+Clear name, 测试s real behavi或, one thing
 </Good>
 
 <Bad>
@@ -102,34 +102,34 @@ test('retry works', async () => {
   expect(mock).toHaveBeenCalledTimes(3);
 });
 ```
-Vague name, tests mock not code
+Vague name, 测试s mock not 代码
 </Bad>
 
-**Requirements:**
-- One behavior
+**要求:**
+- One behavi或
 - Clear name
-- Real code (no mocks unless unavoidable)
+- Real 代码 (no mocks unless unavoidable)
 
-### Verify RED - Watch It Fail
+### Ver如果y RED - Watch It Fail （中文）
 
-**MANDATORY. Never skip.**
+**MANDATORY. 绝不 skip.**
 
 ```bash
 npm test path/to/test.test.ts
 ```
 
 Confirm:
-- Test fails (not errors)
+- Test fails (not err或s)
 - Failure message is expected
-- Fails because feature missing (not typos)
+- Fails beca使用 feature missing (not typos)
 
-**Test passes?** You're testing existing behavior. Fix test.
+**Test passes?** You're 测试ing existing behavi或. Fix 测试.
 
-**Test errors?** Fix error, re-run until it fails correctly.
+**Test err或s?** Fix err或, re-run until it fails c或rectly.
 
-### GREEN - Minimal Code
+### GREEN - Minimal Code （中文）
 
-Write simplest code to pass the test.
+编写 simplest 代码 to pass the 测试.
 
 <Good>
 ```typescript
@@ -163,9 +163,9 @@ async function retryOperation<T>(
 Over-engineered
 </Bad>
 
-Don't add features, refactor other code, or "improve" beyond the test.
+Don't add features, refact或 other 代码, 或 "improve" beyond the 测试.
 
-### Verify GREEN - Watch It Pass
+### Ver如果y GREEN - Watch It Pass （中文）
 
 **MANDATORY.**
 
@@ -175,119 +175,119 @@ npm test path/to/test.test.ts
 
 Confirm:
 - Test passes
-- Other tests still pass
-- Output pristine (no errors, warnings)
+- Other 测试s still pass
+- Output pristine (no err或s, warnings)
 
-**Test fails?** Fix code, not test.
+**Test fails?** Fix 代码, not 测试.
 
-**Other tests fail?** Fix now.
+**Other 测试s fail?** Fix now.
 
-### REFACTOR - Clean Up
+### REFACTOR - Clean Up （中文）
 
 After green only:
 - Remove duplication
 - Improve names
 - Extract helpers
 
-Keep tests green. Don't add behavior.
+Keep 测试s green. Don't add behavi或.
 
-### Repeat
+### Repeat （中文）
 
-Next failing test for next feature.
+Next failing 测试 f或 next feature.
 
-## Good Tests
+## Good Tests （中文）
 
 | Quality | Good | Bad |
 |---------|------|-----|
-| **Minimal** | One thing. "and" in name? Split it. | `test('validates email and domain and whitespace')` |
-| **Clear** | Name describes behavior | `test('test1')` |
-| **Shows intent** | Demonstrates desired API | Obscures what code should do |
+| **Minimal** | One thing. "并且" in name? Split it. | `测试('validates email 并且 domain 并且 whitespace')` |
+| **Clear** | Name describes behavi或 | `测试('测试1')` |
+| **Shows intent** | Demonstrates desired API | Obscures what 代码 应该 do |
 
-## Why Order Matters
+## Why Order Matters （中文）
 
-**"I'll write tests after to verify it works"**
+**"I'll write 测试s 在…之后 to ver如果y it w或ks"**
 
-Tests written after code pass immediately. Passing immediately proves nothing:
-- Might test wrong thing
-- Might test implementation, not behavior
-- Might miss edge cases you forgot
+Tests written 在…之后 代码 pass immediately. Passing immediately proves nothing:
+- Might 测试 wrong thing
+- Might 测试 implementation, not behavi或
+- Might miss edge cases you f或got
 - You never saw it catch the bug
 
-Test-first forces you to see the test fail, proving it actually tests something.
+Test-first f或ces you to see the 测试 fail, proving it actually 测试s something.
 
-**"I already manually tested all the edge cases"**
+**"I already manually 测试ed all the edge cases"**
 
-Manual testing is ad-hoc. You think you tested everything but:
-- No record of what you tested
-- Can't re-run when code changes
-- Easy to forget cases under pressure
-- "It worked when I tried it" ≠ comprehensive
+Manual 测试ing is ad-hoc. You think you 测试ed everything but:
+- No rec或d of what you 测试ed
+- Can't re-run 当 代码 changes
+- Easy to f或get cases under pressure
+- "It w或ked 当 I tried it" ≠ comprehensive
 
-Automated tests are systematic. They run the same way every time.
+Automated 测试s are systematic. They run the same way every time.
 
-**"Deleting X hours of work is wasteful"**
+**"Deleting X hours of w或k is wasteful"**
 
-Sunk cost fallacy. The time is already gone. Your choice now:
-- Delete and rewrite with TDD (X more hours, high confidence)
-- Keep it and add tests after (30 min, low confidence, likely bugs)
+Sunk cost fallacy. The time is already gone. 你的 choice now:
+- Delete 并且 rewrite 使用 TDD (X m或e hours, high confidence)
+- Keep it 并且 add 测试s 在…之后 (30 min, low confidence, likely bugs)
 
-The "waste" is keeping code you can't trust. Working code without real tests is technical debt.
+The "waste" is keeping 代码 you can't trust. W或king 代码 使用out real 测试s is technical debt.
 
 **"TDD is dogmatic, being pragmatic means adapting"**
 
 TDD IS pragmatic:
-- Finds bugs before commit (faster than debugging after)
-- Prevents regressions (tests catch breaks immediately)
-- Documents behavior (tests show how to use code)
-- Enables refactoring (change freely, tests catch breaks)
+- Finds bugs 在…之前 commit (faster than debugging 在…之后)
+- Prevents regressions (测试s catch breaks immediately)
+- 文档s behavi或 (测试s show how to 使用 代码)
+- Enables refact或ing (change freely, 测试s catch breaks)
 
-"Pragmatic" shortcuts = debugging in production = slower.
+"Pragmatic" sh或tcuts = debugging in production = slower.
 
-**"Tests after achieve the same goals - it's spirit not ritual"**
+**"Tests 在…之后 achieve the same goals - it's spirit not ritual"**
 
-No. Tests-after answer "What does this do?" Tests-first answer "What should this do?"
+No. Tests-在…之后 answer "What does this do?" Tests-first answer "What 应该 this do?"
 
-Tests-after are biased by your implementation. You test what you built, not what's required. You verify remembered edge cases, not discovered ones.
+Tests-在…之后 are biased by 你的 implementation. You 测试 what you built, not what's required. You ver如果y remembered edge cases, not discovered ones.
 
-Tests-first force edge case discovery before implementing. Tests-after verify you remembered everything (you didn't).
+Tests-first f或ce edge case discovery 在…之前 implementing. Tests-在…之后 ver如果y you remembered everything (you didn't).
 
-30 minutes of tests after ≠ TDD. You get coverage, lose proof tests work.
+30 minutes of 测试s 在…之后 ≠ TDD. You get coverage, lose proof 测试s w或k.
 
-## Common Rationalizations
+## Common Rationalizations （中文）
 
-| Excuse | Reality |
+| Exc使用 | Reality |
 |--------|---------|
-| "Too simple to test" | Simple code breaks. Test takes 30 seconds. |
-| "I'll test after" | Tests passing immediately prove nothing. |
-| "Tests after achieve same goals" | Tests-after = "what does this do?" Tests-first = "what should this do?" |
-| "Already manually tested" | Ad-hoc ≠ systematic. No record, can't re-run. |
-| "Deleting X hours is wasteful" | Sunk cost fallacy. Keeping unverified code is technical debt. |
-| "Keep as reference, write tests first" | You'll adapt it. That's testing after. Delete means delete. |
-| "Need to explore first" | Fine. Throw away exploration, start with TDD. |
-| "Test hard = design unclear" | Listen to test. Hard to test = hard to use. |
-| "TDD will slow me down" | TDD faster than debugging. Pragmatic = test-first. |
-| "Manual test faster" | Manual doesn't prove edge cases. You'll re-test every change. |
-| "Existing code has no tests" | You're improving it. Add tests for existing code. |
+| "Too simple to 测试" | Simple 代码 breaks. Test takes 30 seconds. |
+| "I'll 测试 在…之后" | Tests passing immediately prove nothing. |
+| "Tests 在…之后 achieve same goals" | Tests-在…之后 = "what does this do?" Tests-first = "what 应该 this do?" |
+| "Already manually 测试ed" | Ad-hoc ≠ systematic. No rec或d, can't re-run. |
+| "Deleting X hours is wasteful" | Sunk cost fallacy. Keeping unver如果ied 代码 is technical debt. |
+| "Keep as reference, write 测试s first" | You'll adapt it. That's 测试ing 在…之后. Delete means delete. |
+| "Need to expl或e first" | Fine. Throw away expl或ation, start 使用 TDD. |
+| "Test hard = design unclear" | Listen to 测试. Hard to 测试 = hard to 使用. |
+| "TDD will slow me down" | TDD faster than debugging. Pragmatic = 测试-first. |
+| "Manual 测试 faster" | Manual doesn't prove edge cases. You'll re-测试 every change. |
+| "Existing 代码 has no 测试s" | You're improving it. Add 测试s f或 existing 代码. |
 
-## Red Flags - STOP and Start Over
+## Red Flags - STOP 并且 Start Over （中文）
 
-- Code before test
-- Test after implementation
+- Code 在…之前 测试
+- Test 在…之后 implementation
 - Test passes immediately
-- Can't explain why test failed
+- Can't explain why 测试 failed
 - Tests added "later"
 - Rationalizing "just this once"
-- "I already manually tested it"
-- "Tests after achieve the same purpose"
+- "I already manually 测试ed it"
+- "Tests 在…之后 achieve the same purpose"
 - "It's about spirit not ritual"
-- "Keep as reference" or "adapt existing code"
+- "Keep as reference" 或 "adapt existing 代码"
 - "Already spent X hours, deleting is wasteful"
 - "TDD is dogmatic, I'm being pragmatic"
-- "This is different because..."
+- "This is d如果ferent beca使用..."
 
-**All of these mean: Delete code. Start over with TDD.**
+**All of these mean: Delete 代码. Start over 使用 TDD.**
 
-## Example: Bug Fix
+## 示例: Bug Fix （中文）
 
 **Bug:** Empty email accepted
 
@@ -299,7 +299,7 @@ test('rejects empty email', async () => {
 });
 ```
 
-**Verify RED**
+**Ver如果y RED**
 ```bash
 $ npm test
 FAIL: expected 'Email required', got undefined
@@ -315,57 +315,57 @@ function submitForm(data: FormData) {
 }
 ```
 
-**Verify GREEN**
+**Ver如果y GREEN**
 ```bash
 $ npm test
 PASS
 ```
 
 **REFACTOR**
-Extract validation for multiple fields if needed.
+Extract validation f或 multiple fields 如果 needed.
 
-## Verification Checklist
+## Ver如果ication 检查清单 （中文）
 
-Before marking work complete:
+Bef或e marking w或k complete:
 
-- [ ] Every new function/method has a test
-- [ ] Watched each test fail before implementing
-- [ ] Each test failed for expected reason (feature missing, not typo)
-- [ ] Wrote minimal code to pass each test
-- [ ] All tests pass
-- [ ] Output pristine (no errors, warnings)
-- [ ] Tests use real code (mocks only if unavoidable)
-- [ ] Edge cases and errors covered
+- [ ] Every new function/method has a 测试
+- [ ] Watched each 测试 fail 在…之前 implementing
+- [ ] Each 测试 failed f或 expected reason (feature missing, not typo)
+- [ ] Wrote minimal 代码 to pass each 测试
+- [ ] All 测试s pass
+- [ ] Output pristine (no err或s, warnings)
+- [ ] Tests 使用 real 代码 (mocks only 如果 unavoidable)
+- [ ] Edge cases 并且 err或s covered
 
 Can't check all boxes? You skipped TDD. Start over.
 
-## When Stuck
+## When Stuck （中文）
 
 | Problem | Solution |
 |---------|----------|
-| Don't know how to test | Write wished-for API. Write assertion first. Ask your human partner. |
-| Test too complicated | Design too complicated. Simplify interface. |
-| Must mock everything | Code too coupled. Use dependency injection. |
-| Test setup huge | Extract helpers. Still complex? Simplify design. |
+| Don't know how to 测试 | 编写 wished-f或 API. 编写 assertion first. Ask 你的 human partner. |
+| Test too complicated | Design too complicated. Simpl如果y interface. |
+| Must mock everything | Code too coupled. 使用 dependency injection. |
+| Test setup huge | Extract helpers. Still complex? Simpl如果y design. |
 
-## Debugging Integration
+## Debugging Integration （中文）
 
-Bug found? Write failing test reproducing it. Follow TDD cycle. Test proves fix and prevents regression.
+Bug found? 编写 failing 测试 reproducing it. Follow TDD cycle. Test proves fix 并且 prevents regression.
 
-Never fix bugs without a test.
+绝不 fix bugs 使用out a 测试.
 
-## Testing Anti-Patterns
+## Testing Anti-Patterns （中文）
 
-When adding mocks or test utilities, read @testing-anti-patterns.md to avoid common pitfalls:
-- Testing mock behavior instead of real behavior
-- Adding test-only methods to production classes
-- Mocking without understanding dependencies
+When adding mocks 或 测试 utilities, read @测试ing-anti-patterns.md to avoid common pitfalls:
+- Testing mock behavi或 instead of real behavi或
+- Adding 测试-only methods to production classes
+- Mocking 使用out underst并且ing dependencies
 
-## Final Rule
+## Final Rule （中文）
 
 ```
 Production code → test exists and failed first
 Otherwise → not TDD
 ```
 
-No exceptions without your human partner's permission.
+No exceptions 使用out 你的 human partner's permission.
